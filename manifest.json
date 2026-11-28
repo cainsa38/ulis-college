@@ -1,9 +1,13 @@
 {
  "format": "ulis-maj",
- "version": "2.7",
+ "version": "2.8",
  "date": "28/11/2026",
- "notes": "Nouvelle matière : la lecture (6 niveaux, 180 textes, version noire ou Lire couleur), avec suivi, impression de la suite et bilans ; titre « ULIS Collège - Lecture - EDL - Numération - Géométrie - Calculs posés ».",
+ "notes": "Compteur anonyme d'utilisateurs (aucune donnée d'élève, désactivable sur l'accueil).",
  "files": {
+  "compteur.json": {
+   "sha256": "a01504dda59e6f9e6d5edd99ead55bbda745706203d569d9c3140b8f6b827cab",
+   "size": 33
+  },
   "docs/cp/evaluation-corriges.pdf": {
    "sha256": "08afcdc101cbfe96355ea7a4e4229fa8197da0e07a9af0af80addab1055d2fff",
    "size": 1951597
@@ -280,8 +284,8 @@
    "size": 36461
   },
   "index.html": {
-   "sha256": "ace4e87a5a6a9410568fc36a4fd6b69bdb177e020e2573ba8d8f3d46b0a7d428",
-   "size": 194102
+   "sha256": "abbedb2920d31b17851f4792ee32dfbc36e1fb3668a5bae83fa3744adef38ac7",
+   "size": 196318
   },
   "lib/pdf-lib.min.js": {
    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
@@ -300,7 +304,7 @@
    "size": 72
   },
   "version.json": {
-   "sha256": "8b47b9bd7ac87531249499cda7bf36786051861ea9853fbdf2e4a0157fd2fc00",
+   "sha256": "ea3623bce4f4d595e0f663a68d50f90c7d453d8593adea57ba740c80d96f81b9",
    "size": 17
   }
  }
