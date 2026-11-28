@@ -295,6 +295,7 @@ table.home td.ac button{display:block;width:100%;margin:4px 0!important;padding:
 .countopt{margin-top:14px;font-size:12.5px;color:var(--muted,#666);text-align:center}
 .countopt .lnk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .countopt{flex-basis:100%;width:100%}
+.upd .updtip{flex-basis:100%;color:#C62828;font-weight:700;font-size:14.5px}
 
 </style>
 </head>
@@ -1202,6 +1203,7 @@ function updRender(){
     h=`<span>Version ${esc(s.current)} · ${t}</span><span class="sp"></span>${s.configured?'<button class="btn" id="updcheck">Vérifier</button>':''}${fileBtn}`;}
   if(a&&s.state!=='installation')h+=fileBtn;
   if(s.state==='erreur'&&a)h+=`<div style="flex-basis:100%;color:var(--ko)">${esc(s.message)}</div>`;
+  if(s.state!=='installation')h+=`<div class="updtip">Pour une utilisation optimale : vérifiez régulièrement la mise à jour du logiciel.</div>`;
   el.className=cls;el.innerHTML=h;
 }
 async function updPoll(){clearTimeout(updT);if(mode==='local'||mode==='loading')return;
