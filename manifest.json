@@ -1,8 +1,8 @@
 {
  "format": "ulis-maj",
- "version": "2.10",
+ "version": "2.11",
  "date": "28/11/2026",
- "notes": "Compteur d'utilisateurs réglé sur la nouvelle adresse logiciel-ulis-college.",
+ "notes": "Rappel sur l'accueil : vérifiez régulièrement la mise à jour du logiciel.",
  "files": {
   "compteur.json": {
    "sha256": "ada468f071b79e44eac033a7185fe80412b06026da1e8aa411259b37b38197ac",
@@ -284,8 +284,8 @@
    "size": 36461
   },
   "index.html": {
-   "sha256": "403e3d3483f160b8a1a79d3122386ada406746bbce4b929dfd98785d5fc671f8",
-   "size": 198010
+   "sha256": "058e2fd1cffb8901d4e354c8229ede9aea3763b856aebcfb0e5a9230e19f6b08",
+   "size": 198236
   },
   "lib/pdf-lib.min.js": {
    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
@@ -304,7 +304,7 @@
    "size": 72
   },
   "version.json": {
-   "sha256": "06edc6f8f75c4df84e7d43d42ba4c2ba4427862808d4223afc06ca077b4c012f",
+   "sha256": "bf79e691a0d9418d8941db94e5bff3dc2702c9c4b5473b2940246cbcb307d2c6",
    "size": 18
   }
  }
