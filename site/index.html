@@ -292,6 +292,9 @@ table.home td.ac{white-space:normal;min-width:150px}
 table.home td.ac button{display:block;width:100%;margin:4px 0!important;padding:7px 10px;font-size:14px}
 .countopt{margin-top:8px;font-size:14.5px}
 .countopt .meta{font-size:13.5px}
+.countopt{margin-top:14px;font-size:12.5px;color:var(--muted,#666);text-align:center}
+.countopt .lnk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.countopt{flex-basis:100%;width:100%}
 
 </style>
 </head>
@@ -333,7 +336,7 @@ table.home td.ac button{display:block;width:100%;margin:4px 0!important;padding:
       <li><h2>Enregistrement, sauvegardes et mises à jour</h2>
         <p>Tout est <b>enregistré automatiquement</b> dans le dossier « Donnees » à côté du programme, avec des copies de sécurité. Pour plus de sûreté, utilisez de temps en temps <b>Sauvegarder tout mon suivi</b>.</p>
         <p>Quand l'ordinateur est connecté à internet, le logiciel propose les <b>mises à jour</b> (bandeau bleu à l'accueil). Le suivi des élèves n'est jamais modifié par une mise à jour.</p>
-        <p>Un <b>compteur anonyme</b> permet à l'auteur de savoir combien d'ordinateurs utilisent le logiciel : il envoie seulement « une utilisation aujourd'hui » et la version, jamais de donnée d'élève. On peut le désactiver par la case de l'accueil.</p></li>
+        <p>Un <b>compteur anonyme</b> permet à l'auteur de savoir combien d'ordinateurs utilisent le logiciel : il envoie seulement « une utilisation aujourd'hui » et la version, jamais de donnée d'élève. On peut le désactiver par le lien tout en bas de l'accueil.</p></li>
     </ol>
     <p class="note">Une question, une erreur dans un document ? <a href="mailto:manuel.duchamp@hotmail.fr?subject=Suivi%20ULIS%20coll%C3%A8ge">manuel.duchamp@hotmail.fr</a></p>
   </section>
@@ -346,7 +349,7 @@ table.home td.ac button{display:block;width:100%;margin:4px 0!important;padding:
     <p class="lead">Choisissez les matières de chaque élève, notez les résultats aux tests : le logiciel indique la suite et prépare les documents à imprimer.</p>
     <div class="guidebanner" id="guidebanner" hidden><div><b>Première utilisation ?</b> Le guide d'utilisation explique tout le logiciel en 5 minutes : ajouter un élève, le positionner, noter les résultats, imprimer, transmettre en fin d'année.</div><a class="btn pri" href="#guide">Ouvrir le guide d'utilisation</a><button class="btn" id="guidehide">Masquer</button></div>
     <div class="mode" id="mode" aria-live="polite">Chargement du suivi…</div>
-    <div class="upd" id="upd" hidden aria-live="polite"></div><div class="countopt" id="countopt" hidden></div><input type="file" id="updfile" accept=".zip,application/zip" hidden>
+    <div class="upd" id="upd" hidden aria-live="polite"></div><input type="file" id="updfile" accept=".zip,application/zip" hidden>
     <div class="toolbar" style="margin-top:16px"><label class="f" for="year" style="margin:0">Année scolaire</label><select id="year" style="width:auto;min-width:150px"></select><button class="btn" id="newyear">Nouvelle année…</button><span class="sp"></span><button class="btn" id="backup">Sauvegarder tout mon suivi</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer" for="impfile">Restaurer ou importer un fichier</label><input type="file" id="impfile" accept=".json,application/json" multiple hidden></div>
     <div class="panel addpanel">
       <h3>Ajouter un élève</h3>
@@ -371,6 +374,7 @@ table.home td.ac button{display:block;width:100%;margin:4px 0!important;padding:
   <footer class="contact"><div class="wrap">
     <span>Une question, une remarque, une erreur repérée dans un document ?</span>
     <a class="btn" href="mailto:manuel.duchamp@hotmail.fr?subject=Suivi%20ULIS%20coll%C3%A8ge">Me contacter : manuel.duchamp@hotmail.fr</a>
+    <div class="countopt" id="countopt" hidden></div>
   </div></footer>
 </main>
 
@@ -1219,21 +1223,28 @@ try{const m=sessionStorage.getItem('ulis-maj');if(m){sessionStorage.removeItem('
 
 /* ========== COMPTEUR ANONYME D'UTILISATEURS (GoatCounter) ==========
    Envoie seulement « installation » (une fois par ordinateur) et « utilisation, version x » (une fois par jour).
-   Aucun prénom, aucun résultat, rien du suivi. Désactivable sur l'accueil. */
+   Aucun prénom, aucun résultat, rien du suivi. Désactivable sur l'accueil.
+   Le signal passe par une image (méthode prévue par GoatCounter) : on sait ainsi s'il a vraiment été reçu. */
+let countName='';
+async function countCode(){try{const j=await (await fetch('compteur.json',{cache:'no-store'})).json();countName=j.nom||j.code||'';return j.code||'';}catch(e){return '';}}
+function countHit(code,p,t){return new Promise(res=>{const im=new Image();let done=false;const end=ok=>{if(!done){done=true;res(ok);}};
+  im.referrerPolicy='no-referrer';im.onload=()=>end(true);im.onerror=()=>end(false);setTimeout(()=>end(false),15000);
+  im.src=`https://${code}.goatcounter.com/count?p=${encodeURIComponent(p)}&t=${encodeURIComponent(t)}&e=true&rnd=${Math.random().toString(36).slice(2)}`;});}
 async function countUse(){
   if(mode!=='app'||!loaded||META.noCount)return;
-  let code='';try{code=(await (await fetch('compteur.json',{cache:'no-store'})).json()).code||'';}catch(e){}
-  if(!/^[a-z0-9-]+$/.test(code))return;
+  const code=await countCode();if(!/^[a-z0-9-]+$/.test(code))return;
   const v=(UPD&&UPD.current)||'?',d=new Date().toISOString().slice(0,10);
-  const hit=async(p,t)=>{await fetch(`https://${code}.goatcounter.com/count?p=${encodeURIComponent(p)}&t=${encodeURIComponent(t)}&e=true&rnd=${Math.random().toString(36).slice(2)}`,{mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});};
-  try{
-    if(!META.countInst){await hit('installation','Nouvelle installation');META.countInst=d;saveMeta();}
-    if(META.countDay!==d){await hit('utilisation-v'+v,'Utilisation (version '+v+')');META.countDay=d;saveMeta();}
-  }catch(e){/* pas d'internet : on réessaiera au prochain lancement */}
+  if(!META.cInst&&await countHit(code,'installation','Nouvelle installation')){META.cInst=d;saveMeta();}
+  if(META.cDay!==d&&await countHit(code,'utilisation-v'+v,'Utilisation (version '+v+')')){META.cDay=d;saveMeta();}
+  renderCount();
 }
 function renderCount(){const el=$('#countopt');if(!el)return;el.hidden=mode!=='app';
-  el.innerHTML=`<label class="chk"><input type="checkbox" id="countchk" ${META.noCount?'':'checked'}>Participer au compteur anonyme d'utilisateurs du logiciel <span class="meta">(seulement « une utilisation aujourd'hui » : aucune donnée d'élève n'est envoyée)</span></label>`;}
-document.addEventListener('change',ev=>{if(ev.target.id==='countchk'){META.noCount=!ev.target.checked;saveMeta();toast(META.noCount?'Cet ordinateur ne participe plus au compteur.':'Merci : cet ordinateur participe au compteur anonyme.');if(!META.noCount)countUse();}});
+  el.innerHTML=`Compteur anonyme d'utilisation (aucune donnée d'élève) : ${META.noCount?'désactivé sur cet ordinateur':'actif'}${!META.noCount&&META.cDay?', dernier signal reçu le '+META.cDay.split('-').reverse().join('/'):''} · <button class="lnk" id="counttest" type="button">tester</button> · <button class="lnk" id="counttoggle" type="button">${META.noCount?'réactiver':'désactiver'}</button> <span id="countres"></span>`;}
+document.addEventListener('click',ev=>{if(ev.target.id==='counttoggle'){META.noCount=!META.noCount;saveMeta();renderCount();toast(META.noCount?'Cet ordinateur ne participe plus au compteur.':'Merci : cet ordinateur participe au compteur anonyme.');if(!META.noCount)countUse();}});
+document.addEventListener('click',async ev=>{if(ev.target.id!=='counttest')return;const r=$('#countres');r.textContent='Test en cours…';
+  const code=await countCode();const ok=/^[a-z0-9-]+$/.test(code)&&await countHit(code,'test-compteur','Test du compteur');
+  if(ok)await countUse();const r2=$('#countres');if(r2)r2.innerHTML=ok?`<b style="color:#2e7d32">✓ Le compteur fonctionne</b> (${esc(countName)}.goatcounter.com).`:`<b style="color:var(--ko)">✗ Le compteur ne répond pas</b> : pas d'internet, réseau filtré, ou adresse du compteur incorrecte (${esc(countName||code)}.goatcounter.com).`;
+});
 
 /* ========== LECTEUR ========== */
 const V={file:null,p:1,zoom:1,cache:{},task:null};
