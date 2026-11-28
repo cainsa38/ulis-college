@@ -290,6 +290,8 @@ a.btn{text-decoration:none}
 @media (max-width:760px){.lt{grid-template-columns:40px 1fr}.lt .lb,.lt .lf{grid-column:2}}
 table.home td.ac{white-space:normal;min-width:150px}
 table.home td.ac button{display:block;width:100%;margin:4px 0!important;padding:7px 10px;font-size:14px}
+.countopt{margin-top:8px;font-size:14.5px}
+.countopt .meta{font-size:13.5px}
 
 </style>
 </head>
@@ -330,7 +332,8 @@ table.home td.ac button{display:block;width:100%;margin:4px 0!important;padding:
         <li>s'il <b>n'a pas encore le logiciel</b> : téléchargez <b>le logiciel + les élèves</b> (un .zip). Il le décompresse et lance le programme : les élèves sont déjà là.</li></ul></li>
       <li><h2>Enregistrement, sauvegardes et mises à jour</h2>
         <p>Tout est <b>enregistré automatiquement</b> dans le dossier « Donnees » à côté du programme, avec des copies de sécurité. Pour plus de sûreté, utilisez de temps en temps <b>Sauvegarder tout mon suivi</b>.</p>
-        <p>Quand l'ordinateur est connecté à internet, le logiciel propose les <b>mises à jour</b> (bandeau bleu à l'accueil). Le suivi des élèves n'est jamais modifié par une mise à jour.</p></li>
+        <p>Quand l'ordinateur est connecté à internet, le logiciel propose les <b>mises à jour</b> (bandeau bleu à l'accueil). Le suivi des élèves n'est jamais modifié par une mise à jour.</p>
+        <p>Un <b>compteur anonyme</b> permet à l'auteur de savoir combien d'ordinateurs utilisent le logiciel : il envoie seulement « une utilisation aujourd'hui » et la version, jamais de donnée d'élève. On peut le désactiver par la case de l'accueil.</p></li>
     </ol>
     <p class="note">Une question, une erreur dans un document ? <a href="mailto:manuel.duchamp@hotmail.fr?subject=Suivi%20ULIS%20coll%C3%A8ge">manuel.duchamp@hotmail.fr</a></p>
   </section>
@@ -343,7 +346,7 @@ table.home td.ac button{display:block;width:100%;margin:4px 0!important;padding:
     <p class="lead">Choisissez les matières de chaque élève, notez les résultats aux tests : le logiciel indique la suite et prépare les documents à imprimer.</p>
     <div class="guidebanner" id="guidebanner" hidden><div><b>Première utilisation ?</b> Le guide d'utilisation explique tout le logiciel en 5 minutes : ajouter un élève, le positionner, noter les résultats, imprimer, transmettre en fin d'année.</div><a class="btn pri" href="#guide">Ouvrir le guide d'utilisation</a><button class="btn" id="guidehide">Masquer</button></div>
     <div class="mode" id="mode" aria-live="polite">Chargement du suivi…</div>
-    <div class="upd" id="upd" hidden aria-live="polite"></div><input type="file" id="updfile" accept=".zip,application/zip" hidden>
+    <div class="upd" id="upd" hidden aria-live="polite"></div><div class="countopt" id="countopt" hidden></div><input type="file" id="updfile" accept=".zip,application/zip" hidden>
     <div class="toolbar" style="margin-top:16px"><label class="f" for="year" style="margin:0">Année scolaire</label><select id="year" style="width:auto;min-width:150px"></select><button class="btn" id="newyear">Nouvelle année…</button><span class="sp"></span><button class="btn" id="backup">Sauvegarder tout mon suivi</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer" for="impfile">Restaurer ou importer un fichier</label><input type="file" id="impfile" accept=".json,application/json" multiple hidden></div>
     <div class="panel addpanel">
       <h3>Ajouter un élève</h3>
@@ -655,7 +658,7 @@ async function start(){
   if(!ok){STU=lsGet();try{META=JSON.parse(localStorage.getItem(MKEY)||'{"years":[]}');}catch(e){}if(META.corr)CMODE=META.corr;Object.values(STU).forEach(migrate);loaded=true;setMode('local');renderYears();renderAll();return;}
   try{const r=await fetch('api/data',{cache:'no-store'});if(!r.ok)throw 0;const rec=r.headers.get('X-EDL-Recupere');const d=await r.json();
     STU=d.stu||{};META=d.meta||{years:[]};META.years=META.years||[];if(META.corr)CMODE=META.corr;Object.values(STU).forEach(migrate);loaded=true;
-    pickYear();setMode('app');renderYears();renderAll();setTimeout(updPoll,300);
+    pickYear();setMode('app');renderYears();renderAll();setTimeout(updPoll,300);setTimeout(()=>{renderCount();countUse();},2500);
     if(rec)$('#mode').insertAdjacentHTML('beforeend','<p style="margin:8px 0 0"><b>Le fichier de suivi était abîmé</b> (coupure de courant ?). Il a été récupéré automatiquement à partir de : '+esc(decodeURIComponent(rec))+'.</p>');
     if(d.version!==2&&Object.keys(STU).length)persist();
   }catch(e){setMode('stopped');$('#mode').innerHTML='<b>Le fichier de suivi n\'a pas pu être lu.</b> Aucune modification ne sera enregistrée pour ne rien écraser. Quittez et relancez le logiciel ; si le problème continue, voir « Sauvegardes automatiques » dans le dossier Donnees.';renderAll();return;}
@@ -1213,6 +1216,24 @@ $('#updfile').addEventListener('change',async ev=>{const f=ev.target.files[0];ev
     if(j.ok){await updDone('Mise à jour '+j.version+' installée.');return;}toast('Mise à jour refusée : '+j.error);}catch(e){toast('Le logiciel ne répond pas.');}
   updPoll();});
 try{const m=sessionStorage.getItem('ulis-maj');if(m){sessionStorage.removeItem('ulis-maj');setTimeout(()=>toast(m),800);}}catch(e){}
+
+/* ========== COMPTEUR ANONYME D'UTILISATEURS (GoatCounter) ==========
+   Envoie seulement « installation » (une fois par ordinateur) et « utilisation, version x » (une fois par jour).
+   Aucun prénom, aucun résultat, rien du suivi. Désactivable sur l'accueil. */
+async function countUse(){
+  if(mode!=='app'||!loaded||META.noCount)return;
+  let code='';try{code=(await (await fetch('compteur.json',{cache:'no-store'})).json()).code||'';}catch(e){}
+  if(!/^[a-z0-9-]+$/.test(code))return;
+  const v=(UPD&&UPD.current)||'?',d=new Date().toISOString().slice(0,10);
+  const hit=async(p,t)=>{await fetch(`https://${code}.goatcounter.com/count?p=${encodeURIComponent(p)}&t=${encodeURIComponent(t)}&e=true&rnd=${Math.random().toString(36).slice(2)}`,{mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});};
+  try{
+    if(!META.countInst){await hit('installation','Nouvelle installation');META.countInst=d;saveMeta();}
+    if(META.countDay!==d){await hit('utilisation-v'+v,'Utilisation (version '+v+')');META.countDay=d;saveMeta();}
+  }catch(e){/* pas d'internet : on réessaiera au prochain lancement */}
+}
+function renderCount(){const el=$('#countopt');if(!el)return;el.hidden=mode!=='app';
+  el.innerHTML=`<label class="chk"><input type="checkbox" id="countchk" ${META.noCount?'':'checked'}>Participer au compteur anonyme d'utilisateurs du logiciel <span class="meta">(seulement « une utilisation aujourd'hui » : aucune donnée d'élève n'est envoyée)</span></label>`;}
+document.addEventListener('change',ev=>{if(ev.target.id==='countchk'){META.noCount=!ev.target.checked;saveMeta();toast(META.noCount?'Cet ordinateur ne participe plus au compteur.':'Merci : cet ordinateur participe au compteur anonyme.');if(!META.noCount)countUse();}});
 
 /* ========== LECTEUR ========== */
 const V={file:null,p:1,zoom:1,cache:{},task:null};
