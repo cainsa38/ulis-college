@@ -1,8 +1,8 @@
 {
  "format": "ulis-maj",
- "version": "2.4",
- "date": "24/11/2026",
- "notes": "Bouton « Supprimer » dans la liste d'élèves de l'accueil.",
+ "version": "2.7",
+ "date": "28/11/2026",
+ "notes": "Nouvelle matière : la lecture (6 niveaux, 180 textes, version noire ou Lire couleur), avec suivi, impression de la suite et bilans ; titre « ULIS Collège - Lecture - EDL - Numération - Géométrie - Calculs posés ».",
  "files": {
   "docs/cp/evaluation-corriges.pdf": {
    "sha256": "08afcdc101cbfe96355ea7a4e4229fa8197da0e07a9af0af80addab1055d2fff",
@@ -110,6 +110,114 @@
    "sha256": "3ef7ce2f20bdd21ce71b6deeaa9934447e169ed36dd50b6ab1bd90a5e3774981",
    "size": 1958374
   },
+  "docs/lec/cahier-1-couleur.pdf": {
+   "sha256": "fd0937a41b15f9b86d082750b0418168c2f532dc1aaef77f3c426400ac5c7871",
+   "size": 2926038
+  },
+  "docs/lec/cahier-1-standard.pdf": {
+   "sha256": "5006fe20a06cc02fe4af585f27503d9633abac584d38bdf5c3da498336565f4d",
+   "size": 2249307
+  },
+  "docs/lec/cahier-2-couleur.pdf": {
+   "sha256": "cda9bd2184262abb936b8139bf703a5b4d7351996bbe109622b2877da9b02b64",
+   "size": 3549560
+  },
+  "docs/lec/cahier-2-standard.pdf": {
+   "sha256": "186ab5188bf121083a3fe28a031a217cdd8edff471f0e164c6e4cbc9c7d66c9d",
+   "size": 2393617
+  },
+  "docs/lec/cahier-3-couleur.pdf": {
+   "sha256": "689aad2c83cff2e142792f897108be10f474a22a68f1531bfa0fc6b936eb6065",
+   "size": 4309547
+  },
+  "docs/lec/cahier-3-standard.pdf": {
+   "sha256": "ad4dc765e37161d2311397cd78557f9e082b610901a6a67a62301e570ed9bfbf",
+   "size": 2645471
+  },
+  "docs/lec/cahier-4-couleur.pdf": {
+   "sha256": "a7103dcce51f0a3cb1b5a5d3c2919081dcc2a2abbe76c6dcd82ada0d3ca4a7e1",
+   "size": 3192372
+  },
+  "docs/lec/cahier-4-standard.pdf": {
+   "sha256": "7415b120b021650ff9c6e72112a073c3473564f0aad89398c19f3782ecd3791f",
+   "size": 1796923
+  },
+  "docs/lec/cahier-5-couleur.pdf": {
+   "sha256": "dcac09bc40e8229ba34b83ccf71baa995e12cd9d62eaa9d126204b9eb6d2bec9",
+   "size": 4039497
+  },
+  "docs/lec/cahier-5-standard.pdf": {
+   "sha256": "84fba12c1c992ad9e58055a9bde7970e3870ccbdfa8b8eb33d251df1058ae85e",
+   "size": 2174680
+  },
+  "docs/lec/cahier-6-couleur.pdf": {
+   "sha256": "c787b80ddd293e5a74688fc6c82918673b8ed6f420d5f4674c27e6bc569056a6",
+   "size": 4533793
+  },
+  "docs/lec/cahier-6-standard.pdf": {
+   "sha256": "c6a2e556ea078296ad8d75aeabb9b6a818f147293c5ea5ed198ecb5c737cb876",
+   "size": 2334123
+  },
+  "docs/lec/corriges-1-couleur.pdf": {
+   "sha256": "b1ad4351fb57a965ec3daac7cfa98a24e113a5ad5be1f7d964e618c108e7de74",
+   "size": 89821
+  },
+  "docs/lec/corriges-1-standard.pdf": {
+   "sha256": "af80ffbb949d781b59bbb77e33748fe7b6cf53852bbf92ca45b08c3edce1f671",
+   "size": 64073
+  },
+  "docs/lec/corriges-2-couleur.pdf": {
+   "sha256": "7c3c24041017844c6eb09c754906413535eaf4ecce56ac944ba43d15acd17834",
+   "size": 114238
+  },
+  "docs/lec/corriges-2-standard.pdf": {
+   "sha256": "7b4502ae6ace341a4cee68304cf0e8658a8ac6fb568921e7c22f392e615fe5cd",
+   "size": 73448
+  },
+  "docs/lec/corriges-3-couleur.pdf": {
+   "sha256": "703e25c477f32bcba95557fffb923a45091946ab18ff36195ff7f1ef022eba46",
+   "size": 146760
+  },
+  "docs/lec/corriges-3-standard.pdf": {
+   "sha256": "07865bf24a0ad9a66bedd3e0336b3c8dbb19f0d745b108bbf57e995924c8102d",
+   "size": 86848
+  },
+  "docs/lec/corriges-4-couleur.pdf": {
+   "sha256": "ef345afd743cace0b66af2dfbb592d7f424927000f0c2aebf8a6e9e1bd2b937d",
+   "size": 109066
+  },
+  "docs/lec/corriges-4-standard.pdf": {
+   "sha256": "e63194aa85315c1675187b3e2bfeb679509796258370b5ab82eb6d6a1bc3e0cb",
+   "size": 60735
+  },
+  "docs/lec/corriges-5-couleur.pdf": {
+   "sha256": "21f74828e98d8b3b174be6e0c28af106c10ce048a17209121827aa5e952ad7ea",
+   "size": 115095
+  },
+  "docs/lec/corriges-5-standard.pdf": {
+   "sha256": "295a0125037a31ce469a6b233be56accb3e5cffe07f81cd65202261dc58d82ef",
+   "size": 60645
+  },
+  "docs/lec/corriges-6-couleur.pdf": {
+   "sha256": "390464f99e7216651398e1a2a27df387d9dc3e99aeb2e3a31b0d8acdcb7c807e",
+   "size": 129926
+  },
+  "docs/lec/corriges-6-standard.pdf": {
+   "sha256": "538821a9d574ffa6470f523a411b4f335149e16d3e03903dc5b67515e3afce2f",
+   "size": 68314
+  },
+  "docs/lec/evaluation-couleur.pdf": {
+   "sha256": "cf141dd9e9be2710bc8f86eea714250e0273242bc5d354a682ee1311b6b225a1",
+   "size": 124399
+  },
+  "docs/lec/evaluation-standard.pdf": {
+   "sha256": "c28bffce11f05edd75276bfbe55cbf6d3202ba8a46415ed86fc77075c7f57513",
+   "size": 76305
+  },
+  "docs/lec/livret.pdf": {
+   "sha256": "0f1a937d347096f5949ab040c03c4c273b6b2980cb550312d7e055167e326ecf",
+   "size": 134656
+  },
   "docs/num/ceintures.pdf": {
    "sha256": "fa7f8fb99b4d1bdb97f6e7c06732452f9530d6cc6d98f521cc39cbeddce9cd99",
    "size": 24326040,
@@ -172,8 +280,8 @@
    "size": 36461
   },
   "index.html": {
-   "sha256": "d0c5666861542e560fe1dd80a898d1503f3718a764630d817576dee32103f8fd",
-   "size": 143296
+   "sha256": "ace4e87a5a6a9410568fc36a4fd6b69bdb177e020e2573ba8d8f3d46b0a7d428",
+   "size": 194102
   },
   "lib/pdf-lib.min.js": {
    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
@@ -192,7 +300,7 @@
    "size": 72
   },
   "version.json": {
-   "sha256": "42f3aaa90a4205230b6602451271aeed3a48cdeb1ee5472fb08cc7443f6f80ad",
+   "sha256": "8b47b9bd7ac87531249499cda7bf36786051861ea9853fbdf2e4a0157fd2fc00",
    "size": 17
   }
  }
