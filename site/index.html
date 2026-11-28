@@ -1227,7 +1227,10 @@ try{const m=sessionStorage.getItem('ulis-maj');if(m){sessionStorage.removeItem('
    Le signal passe par une image (méthode prévue par GoatCounter) : on sait ainsi s'il a vraiment été reçu. */
 let countName='';
 async function countCode(){try{const j=await (await fetch('compteur.json',{cache:'no-store'})).json();countName=j.nom||j.code||'';return j.code||'';}catch(e){return '';}}
-function countHit(code,p,t){return new Promise(res=>{const im=new Image();let done=false;const end=ok=>{if(!done){done=true;res(ok);}};
+/* signal par la fenêtre ; sinon, relais par le programme (version 2.10 et suivantes) */
+async function countHit(code,p,t){if(await countImg(code,p,t))return true;
+  try{const j=await (await fetch('api/count',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,p,t})})).json();return !!j.ok;}catch(e){return false;}}
+function countImg(code,p,t){return new Promise(res=>{const im=new Image();let done=false;const end=ok=>{if(!done){done=true;res(ok);}};
   im.referrerPolicy='no-referrer';im.onload=()=>end(true);im.onerror=()=>end(false);setTimeout(()=>end(false),15000);
   im.src=`https://${code}.goatcounter.com/count?p=${encodeURIComponent(p)}&t=${encodeURIComponent(t)}&e=true&rnd=${Math.random().toString(36).slice(2)}`;});}
 async function countUse(){
