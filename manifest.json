@@ -1,12 +1,12 @@
 {
  "format": "ulis-maj",
- "version": "2.8",
+ "version": "2.9",
  "date": "28/11/2026",
- "notes": "Compteur anonyme d'utilisateurs (aucune donnée d'élève, désactivable sur l'accueil).",
+ "notes": "Compteur d'utilisateurs corrigé (bonne adresse, signal vérifié) et déplacé tout en bas de l'accueil.",
  "files": {
   "compteur.json": {
-   "sha256": "a01504dda59e6f9e6d5edd99ead55bbda745706203d569d9c3140b8f6b827cab",
-   "size": 33
+   "sha256": "b10ee2f825b874845ab2dabbcde3da98463c36921c3043439b0834a58fef7677",
+   "size": 71
   },
   "docs/cp/evaluation-corriges.pdf": {
    "sha256": "08afcdc101cbfe96355ea7a4e4229fa8197da0e07a9af0af80addab1055d2fff",
@@ -284,8 +284,8 @@
    "size": 36461
   },
   "index.html": {
-   "sha256": "abbedb2920d31b17851f4792ee32dfbc36e1fb3668a5bae83fa3744adef38ac7",
-   "size": 196318
+   "sha256": "1f86aa947c1a6b478e4e2f525ae0c4ddc06746255641371fa87e41258449aaea",
+   "size": 197659
   },
   "lib/pdf-lib.min.js": {
    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
@@ -304,7 +304,7 @@
    "size": 72
   },
   "version.json": {
-   "sha256": "ea3623bce4f4d595e0f663a68d50f90c7d453d8593adea57ba740c80d96f81b9",
+   "sha256": "1ad5d916dd2ba58c6a748ee03598e564d22a5bc65d15504fb1bbae551a89f692",
    "size": 17
   }
  }
