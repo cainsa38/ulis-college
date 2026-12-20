@@ -1,8 +1,8 @@
 {
  "format": "ulis-maj",
- "version": "2.12",
+ "version": "2.13",
  "date": "20/12/2026",
- "notes": "Nouvelle matière : résolution de problèmes. Étude de la langue niveau 1 réécrite. Version LireCouleur de toutes les fiches. Géométrie : écriture agrandie. Avertissement des mises à jour à l'ouverture.",
+ "notes": "Site en ligne (cainsa38.github.io/ulis-college) et synchronisation automatique chiffrée entre le site et le logiciel.",
  "files": {
   "compteur.json": {
    "sha256": "ada468f071b79e44eac033a7185fe80412b06026da1e8aa411259b37b38197ac",
@@ -390,8 +390,8 @@
    "size": 36461
   },
   "index.html": {
-   "sha256": "2807ea71e76cbc2f53480efd5b866733c5a550ecfaece9cf8dd69defd7917d87",
-   "size": 213199
+   "sha256": "4b65ad329467411f235a90cf70ebd2e378d2a8c97b447d237eafd5fe11a1e383",
+   "size": 230833
   },
   "lib/pdf-lib.min.js": {
    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
@@ -409,8 +409,12 @@
    "sha256": "a53ce9526c7217855460c6ccc4b8575f2d9afa597f4b789711cddde71374c963",
    "size": 72
   },
+  "sync-config.json": {
+   "sha256": "db9b0122906041e3ab1ff00466f53a26803c2ce33bf86115f9098a697606f17f",
+   "size": 86
+  },
   "version.json": {
-   "sha256": "412d8e5695adb0c668ebb7a55d72614e137b638b1ffa3adaea056c1b096188b2",
+   "sha256": "ce779cb80a728d9c02467ca6d1153759ad82ad4926abf19862bf6495e6a60642",
    "size": 18
   }
  }
