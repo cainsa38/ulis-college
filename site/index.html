@@ -304,6 +304,7 @@ table.home td.ac{min-width:128px}
 table.home td.ac button{font-size:13px;padding:6px 8px}
 .lcchk{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
 .lcw i{font-style:normal}.lcw i:nth-child(odd){color:#1d4fd8}.lcw i:nth-child(even){color:#d62828}
+.syncbox{margin-top:10px;padding:10px 14px;border:1.5px dashed var(--line);border-radius:12px;background:#fff;font-size:14.5px;line-height:1.45}
 
 </style>
 </head>
@@ -347,6 +348,7 @@ table.home td.ac button{font-size:13px;padding:6px 8px}
       <li><h2>Enregistrement, sauvegardes et mises à jour</h2>
         <p>Tout est <b>enregistré automatiquement</b> dans le dossier « Donnees » à côté du programme, avec des copies de sécurité. Pour plus de sûreté, utilisez de temps en temps <b>Sauvegarder tout mon suivi</b>.</p>
         <p>Quand l'ordinateur est connecté à internet, le logiciel cherche les <b>mises à jour</b> à chaque ouverture : si une nouvelle version existe, une fenêtre vous prévient et propose <b>Installer maintenant</b> ou <b>Plus tard</b> (elle reste aussi dans le bandeau bleu de l'accueil). Le suivi des élèves n'est jamais modifié par une mise à jour.</p>
+        <p><b>Site en ligne</b> : le même outil existe sur internet, à l'adresse <b>cainsa38.github.io/ulis-college</b>, sans rien installer (pratique sur un autre ordinateur ou une tablette). Il reçoit les mêmes mises à jour. Le suivi n'est pas envoyé sur internet : il reste dans le navigateur. <b>Synchronisation automatique</b> : à l'accueil, cliquez sur <b>Activer la synchronisation</b> (une fois par ordinateur et par navigateur), avec votre e-mail, votre mot de passe et votre <b>code secret</b>. Ce que vous validez en classe sur le site apparaît alors le soir dans le logiciel, et inversement. Le suivi est chiffré avec votre code secret avant de partir sur internet : personne d'autre ne peut le lire. Sans synchronisation, vous pouvez aussi passer le suivi par fichier : <b>Sauvegarder tout mon suivi</b> d'un côté, <b>Restaurer ou importer un fichier</b> de l'autre.</p>
         <p>Un <b>compteur anonyme</b> permet à l'auteur de savoir combien d'ordinateurs utilisent le logiciel : il envoie seulement « une utilisation aujourd'hui » et la version, jamais de donnée d'élève. On peut le désactiver par le lien tout en bas de l'accueil.</p></li>
     </ol>
     <p class="note">Une question, une erreur dans un document ? <a href="mailto:manuel.duchamp@hotmail.fr?subject=Suivi%20ULIS%20coll%C3%A8ge">manuel.duchamp@hotmail.fr</a></p>
@@ -360,7 +362,7 @@ table.home td.ac button{font-size:13px;padding:6px 8px}
     <p class="lead">Choisissez les matières de chaque élève, notez les résultats aux tests : le logiciel indique la suite et prépare les documents à imprimer.</p>
     <div class="guidebanner" id="guidebanner" hidden><div><b>Première utilisation ?</b> Le guide d'utilisation explique tout le logiciel en 5 minutes : ajouter un élève, le positionner, noter les résultats, imprimer, transmettre en fin d'année.</div><a class="btn pri" href="#guide">Ouvrir le guide d'utilisation</a><button class="btn" id="guidehide">Masquer</button></div>
     <div class="mode" id="mode" aria-live="polite">Chargement du suivi…</div>
-    <div class="upd" id="upd" hidden aria-live="polite"></div><input type="file" id="updfile" accept=".zip,application/zip" hidden>
+    <div class="upd" id="upd" hidden aria-live="polite"></div><div class="syncbox" id="synccard" hidden></div><div class="syncbox" id="syncbox" hidden></div><input type="file" id="updfile" accept=".zip,application/zip" hidden>
     <div class="toolbar" style="margin-top:16px"><label class="f" for="year" style="margin:0">Année scolaire</label><select id="year" style="width:auto;min-width:150px"></select><button class="btn" id="newyear">Nouvelle année…</button><span class="sp"></span><button class="btn" id="backup">Sauvegarder tout mon suivi</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer" for="impfile">Restaurer ou importer un fichier</label><input type="file" id="impfile" accept=".json,application/json" multiple hidden></div>
     <div class="panel addpanel">
       <h3>Ajouter un élève</h3>
@@ -642,6 +644,8 @@ const chainTxt=sb=>{const ch=RULES.edl.chain(sb),c=RULES.edl.cur(sb);return ch.l
 
 /* ========== ENREGISTREMENT ========== */
 let STU={}, META={years:[]}, mode='loading', APPINFO=null;
+/* Version en ligne (GitHub Pages) : même programme, suivi gardé dans le navigateur */
+const WEB=/github\.io$/.test(location.hostname), SITEURL='https://cainsa38.github.io/ulis-college/', DLURL='https://github.com/cainsa38/ulis-college/releases/latest/download/ULIS-College-logiciel-complet.zip';
 const defYear=()=>{const d=new Date(),y=d.getFullYear();return d.getMonth()>=7?`${y}-${y+1}`:`${y-1}-${y}`;};
 let YEAR=(()=>{try{return localStorage.getItem('ulis-year')||defYear();}catch(e){return defYear();}})();
 const LKEY='edl-suivi-v2', MKEY='edl-suivi-meta';
@@ -662,14 +666,18 @@ function setMode(m){
     loading:'Chargement du suivi…',
     app:'<b>Suivi enregistré automatiquement dans le logiciel</b>, à chaque clic, dans le dossier « Donnees » à côté du programme'+(APPINFO?' <span class="meta">('+esc(APPINFO.dataDir)+')</span>':'')+'. Copies de sécurité automatiques. <span id="savedat" class="meta"></span><div class="btns" style="margin-top:8px"><button class="btn" id="opendata">Ouvrir le dossier des données</button><button class="btn" id="mkicon">Créer l\'icône sur le bureau</button><button class="btn" id="quitapp">Quitter le logiciel</button></div>',
     stopped:'<b>Le logiciel ne répond plus.</b> Gardez cette fenêtre ouverte : vos dernières modifications y sont conservées et seront enregistrées automatiquement dès que le logiciel répondra. Relancez le logiciel si besoin. <span id="savedat" class="meta"></span>',
-    local:'<b>Suivi enregistré dans ce navigateur.</b> Pensez à « Sauvegarder tout mon suivi » régulièrement.'
+    local:WEB?'<b>Version en ligne.</b> Votre suivi est enregistré <b>dans ce navigateur, sur cet ordinateur</b>. Pour le retrouver dans le logiciel ou sur un autre ordinateur : activez la <b>synchronisation</b> (ci-dessous), ou passez par un fichier (encadré ⇄). <div class="btns" style="margin-top:8px"><a class="btn" href="'+DLURL+'">Télécharger le logiciel (hors ligne)</a></div>'
+      :'<b>Suivi enregistré dans ce navigateur.</b> Pensez à « Sauvegarder tout mon suivi » régulièrement.'
   }[m];
-  el.className='mode'+(m==='app'?'':' warn');el.innerHTML=txt;
+  el.className='mode'+(m==='app'||(m==='local'&&WEB)?'':' warn');el.innerHTML=txt;renderSync();
 }
+function renderSync(){const el=$('#syncbox');if(!el)return;el.hidden=mode==='loading';
+  el.innerHTML=`<b>⇄ Logiciel et site en ligne</b> · Vous pouvez utiliser ${WEB?'le logiciel installé':'aussi le site <a href="'+SITEURL+'" target="_blank" rel="noopener">'+SITEURL.replace('https://','')+'</a>'} : mêmes documents, mêmes mises à jour. Pour passer le suivi de l'un à l'autre : <b>1.</b> ici, « Sauvegarder tout mon suivi » ; <b>2.</b> là-bas, « Restaurer ou importer un fichier ». Pour chaque élève, le suivi le plus récent est gardé (les élèves supprimés le restent).`;}
 let persistT=null,retryT=null,persisting=Promise.resolve(),dirty=false,loaded=false,saveFails=0;
 const payload=()=>JSON.stringify({format:'edl-suivi-logiciel',version:2,stu:STU,meta:META});
 function saveStatus(txt,bad){const s=$('#savedat');if(s){s.textContent=txt;s.style.color=bad?'var(--ko)':'';s.style.fontWeight=bad?'700':'';}}
 function persist(now){
+  if(typeof syncSoon==='function')syncSoon();
   if(mode==='local'){lsSet(STU);try{localStorage.setItem(MKEY,JSON.stringify(META));}catch(e){}return Promise.resolve();}
   if(!loaded)return Promise.resolve();
   dirty=true;clearTimeout(persistT);
@@ -685,16 +693,16 @@ window.addEventListener('pagehide',flushBeacon);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(dirty)persist(true);flushBeacon();}});
 window.addEventListener('beforeunload',()=>{if(dirty)flushBeacon();});
 function saveStu(st){st.updated=Date.now();STU[st.id]=st;persist();renderAll();}
-function delStu(id){delete STU[id];persist();renderAll();}
+function delStu(id){META.del=META.del||{};META.del[id]=Date.now();delete STU[id];persist();renderAll();}
 function saveMeta(){persist();}
 
 async function start(){
   let ok=false;
   try{const r=await fetch('api/info',{cache:'no-store'});if(r.ok){APPINFO=await r.json();ok=APPINFO.app==='edl-ulis';}}catch(e){}
-  if(!ok){STU=lsGet();try{META=JSON.parse(localStorage.getItem(MKEY)||'{"years":[]}');}catch(e){}if(META.corr)CMODE=META.corr;Object.values(STU).forEach(migrate);loaded=true;setMode('local');renderYears();renderAll();return;}
+  if(!ok){STU=lsGet();try{META=JSON.parse(localStorage.getItem(MKEY)||'{"years":[]}');}catch(e){}if(META.corr)CMODE=META.corr;Object.values(STU).forEach(migrate);loaded=true;setMode('local');renderYears();renderAll();setTimeout(()=>{updRender();renderCount();countUse();},1500);syncStart();return;}
   try{const r=await fetch('api/data',{cache:'no-store'});if(!r.ok)throw 0;const rec=r.headers.get('X-EDL-Recupere');const d=await r.json();
     STU=d.stu||{};META=d.meta||{years:[]};META.years=META.years||[];if(META.corr)CMODE=META.corr;Object.values(STU).forEach(migrate);loaded=true;
-    pickYear();setMode('app');renderYears();renderAll();setTimeout(updPoll,300);setTimeout(()=>{renderCount();countUse();},2500);
+    pickYear();setMode('app');renderYears();renderAll();setTimeout(updPoll,300);syncStart();setTimeout(()=>{renderCount();countUse();},2500);
     if(rec)$('#mode').insertAdjacentHTML('beforeend','<p style="margin:8px 0 0"><b>Le fichier de suivi était abîmé</b> (coupure de courant ?). Il a été récupéré automatiquement à partir de : '+esc(decodeURIComponent(rec))+'.</p>');
     if(d.version!==2&&Object.keys(STU).length)persist();
   }catch(e){setMode('stopped');$('#mode').innerHTML='<b>Le fichier de suivi n\'a pas pu être lu.</b> Aucune modification ne sera enregistrée pour ne rien écraser. Quittez et relancez le logiciel ; si le problème continue, voir « Sauvegardes automatiques » dans le dossier Donnees.';renderAll();return;}
@@ -716,7 +724,15 @@ async function saveFile(filename,data){
   catch(e){toast('Téléchargement impossible.');return false;}
 }
 const pdfBytes={};
-async function srcBytes(file){if(!pdfBytes[file]){const r=await fetch('docs/'+file);if(!r.ok)throw new Error('document introuvable');pdfBytes[file]=await r.arrayBuffer();}return pdfBytes[file];}
+let MANI=null;
+async function srcBytes(file){if(!pdfBytes[file]){const r=await fetch('docs/'+file);
+    if(r.ok)pdfBytes[file]=await r.arrayBuffer();
+    else{/* sur le site en ligne, les gros fichiers sont en morceaux (.part1, .part2…) : on les recolle */
+      if(!MANI){try{MANI=await (await fetch('../manifest.json',{cache:'no-store'})).json();}catch(e){MANI={files:{}};}}
+      const fi=MANI.files&&MANI.files['docs/'+file];if(!fi||!fi.parts)throw new Error('document introuvable');
+      const parts=[];for(let i=1;i<=fi.parts;i++){const q=await fetch('docs/'+file+'.part'+i);if(!q.ok)throw new Error('document introuvable');parts.push(new Uint8Array(await q.arrayBuffer()));}
+      const out=new Uint8Array(parts.reduce((a,p)=>a+p.length,0));let o=0;parts.forEach(p=>{out.set(p,o);o+=p.length;});pdfBytes[file]=out.buffer;}}
+  return pdfBytes[file];}
 async function buildPdf(pages,name,progress){
   if(!window.PDFLib){progress('Le module d\'assemblage ne s\'est pas chargé.');return false;}
   try{const out=await PDFLib.PDFDocument.create();const cache={};
@@ -749,8 +765,10 @@ $('#impfile').addEventListener('change',async ev=>{
   for(const f of files){try{const o=JSON.parse(await f.text());
     if(o&&o.format==='edl-suivi-ulis-complet'&&Array.isArray(o.eleves)){
       ((o.meta&&o.meta.years)||[]).forEach(y=>{if(!META.years.includes(y))META.years.push(y);});
-      let k=0;o.eleves.forEach(e=>{if(!e||!e.id||!e.name)return;migrate(e);const cur=STU[e.id];if(!cur||(cur.updated||0)<(e.updated||0)){STU[e.id]=e;k++;}});
-      persist();renderYears();renderAll();toast(`Sauvegarde du ${o.date||'?'} restaurée : ${k} élève${k>1?'s':''} mis à jour.`);continue;}
+      META.del=META.del||{};const odel=(o.meta&&o.meta.del)||{};let r=0;
+      Object.keys(odel).forEach(id=>{if((META.del[id]||0)<odel[id])META.del[id]=odel[id];if(STU[id]&&(STU[id].updated||0)<=odel[id]){delete STU[id];r++;}});
+      let k=0;o.eleves.forEach(e=>{if(!e||!e.id||!e.name)return;if((META.del[e.id]||0)>=(e.updated||0))return;migrate(e);const cur=STU[e.id];if(!cur||(cur.updated||0)<(e.updated||0)){STU[e.id]=e;k++;}});
+      persist();renderYears();renderAll();toast(`Fichier du ${o.date||'?'} importé : ${k} élève${k>1?'s':''} mis à jour${r?', '+r+' supprimé'+(r>1?'s':''):''}.`);continue;}
     const list=o&&o.format==='edl-suivi-ulis'?(Array.isArray(o.eleves)?o.eleves:o.eleve?[o.eleve]:[]):[];
     if(!list.length||list.some(e=>!e||!e.name))throw 0;
     list.forEach(e=>{const c=makeReceived(e,YEAR,o.exporte);STU[c.id]=c;c.updated=Date.now();n++;});persist();renderAll();
@@ -1202,7 +1220,7 @@ function renderTransfer(){const list=sorted(),sel=list.filter(s=>trn.ids.include
   <div class="tcard"><h4>Il a déjà le logiciel</h4><p>Téléchargez le fichier de transmission et envoyez-le-lui (mail, clé USB, ENT). Dans son logiciel, il clique sur <b>« Importer un élève reçu… »</b> à l'accueil.</p>
     <button class="btn pri" id="trjson" ${sel.length?'':'disabled'}>Télécharger le fichier de transmission</button></div>
   <div class="tcard"><h4>Il n'a pas encore le logiciel</h4><p>Téléchargez <b>le logiciel complet avec ${sel.length>1?'ces élèves':'cet élève'}</b> (un fichier .zip d'environ 100 Mo, à envoyer par clé USB ou par un service de gros fichiers). Il décompresse le zip et lance le programme : ${sel.length>1?'les élèves sont':'l\'élève est'} déjà là. Vos autres élèves ne sont pas dans ce fichier.</p>
-    ${canZip?`<button class="btn pri" id="trzip" ${sel.length?'':'disabled'}>Télécharger le logiciel + ${sel.length>1?'les élèves':'l\'élève'}</button>`:`<p class="note" style="margin:0;color:var(--ko)">Cette possibilité demande le programme en version 2.5 ou plus récente : installez le logiciel complet 2.5 (votre suivi est repris automatiquement). En attendant, envoyez le fichier de transmission et le dossier du logiciel séparément.</p>`}</div>
+    ${WEB?`<a class="btn pri" href="${DLURL}">Télécharger le logiciel</a><p class="note" style="margin:6px 0 0">Envoyez-lui le logiciel et le fichier de transmission ; ou bien il utilise le site en ligne ${esc(SITEURL)} et importe le fichier de transmission.</p>`:canZip?`<button class="btn pri" id="trzip" ${sel.length?'':'disabled'}>Télécharger le logiciel + ${sel.length>1?'les élèves':'l\'élève'}</button>`:`<p class="note" style="margin:0;color:var(--ko)">Cette possibilité demande le programme en version 2.5 ou plus récente : installez le logiciel complet 2.5 (votre suivi est repris automatiquement). En attendant, envoyez le fichier de transmission et le dossier du logiciel séparément.</p>`}</div>
   <div class="status" id="trstat" aria-live="polite"></div>
   <div class="foot"><button class="btn" data-close>Fermer</button></div>`;}
 $('#dprtbox').addEventListener('click',async ev=>{
@@ -1240,7 +1258,9 @@ document.addEventListener('click',ev=>{
 let UPD=null,updT=null;const updT0=Date.now();
 const mo=n=>n>=1048576?(n/1048576).toFixed(1).replace('.',',')+' Mo':Math.max(1,Math.round(n/1024))+' Ko';
 function updRender(){
-  const el=$('#upd');if(mode!=='app'||!UPD){el.hidden=true;return;}el.hidden=false;
+  const el=$('#upd');
+  if(WEB&&mode==='local'){fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{el.hidden=false;el.className='upd';el.innerHTML=`<span>Version en ligne ${esc(j.version)} · toujours à jour : les mises à jour du logiciel arrivent ici automatiquement.</span>`;}).catch(()=>{});return;}
+  if(mode!=='app'||!UPD){el.hidden=true;return;}el.hidden=false;
   const s=UPD,a=s.available;let h='',cls='upd';
   const fileBtn='<button class="btn" id="updfilebtn">Installer une mise à jour à partir d\'un fichier</button>';
   if(s.state==='installation'){h=`<b>Installation de la mise à jour…</b> ne fermez pas le logiciel.<span class="sp"></span>${s.total?`<span class="meta">${mo(s.done)} / ${mo(s.total)}</span><div class="bar"><b style="width:${Math.round(100*s.done/Math.max(1,s.total))}%"></b></div>`:''}`;cls+=' new';}
@@ -1296,20 +1316,123 @@ function countImg(code,p,t){return new Promise(res=>{const im=new Image();let do
   im.referrerPolicy='no-referrer';im.onload=()=>end(true);im.onerror=()=>end(false);setTimeout(()=>end(false),15000);
   im.src=`https://${code}.goatcounter.com/count?p=${encodeURIComponent(p)}&t=${encodeURIComponent(t)}&e=true&rnd=${Math.random().toString(36).slice(2)}`;});}
 async function countUse(){
-  if(mode!=='app'||!loaded||META.noCount)return;
+  if(!loaded||META.noCount)return;
+  if(WEB&&mode==='local'){const code=await countCode();const d=new Date().toISOString().slice(0,10);
+    if(/^[a-z0-9-]+$/.test(code)&&META.cDay!==d&&await countImg(code,'utilisation-site','Utilisation du site en ligne')){META.cDay=d;saveMeta();}return;}
+  if(mode!=='app')return;
   const code=await countCode();if(!/^[a-z0-9-]+$/.test(code))return;
   const v=(UPD&&UPD.current)||'?',d=new Date().toISOString().slice(0,10);
   if(!META.cInst&&await countHit(code,'installation','Nouvelle installation')){META.cInst=d;saveMeta();}
   if(META.cDay!==d&&await countHit(code,'utilisation-v'+v,'Utilisation (version '+v+')')){META.cDay=d;saveMeta();}
   renderCount();
 }
-function renderCount(){const el=$('#countopt');if(!el)return;el.hidden=mode!=='app';
+function renderCount(){const el=$('#countopt');if(!el)return;el.hidden=mode!=='app'&&!(WEB&&mode==='local');
   el.innerHTML=`Compteur anonyme d'utilisation (aucune donnée d'élève) : ${META.noCount?'désactivé sur cet ordinateur':'actif'}${!META.noCount&&META.cDay?', dernier signal reçu le '+META.cDay.split('-').reverse().join('/'):''} · <button class="lnk" id="counttest" type="button">tester</button> · <button class="lnk" id="counttoggle" type="button">${META.noCount?'réactiver':'désactiver'}</button> <span id="countres"></span>`;}
 document.addEventListener('click',ev=>{if(ev.target.id==='counttoggle'){META.noCount=!META.noCount;saveMeta();renderCount();toast(META.noCount?'Cet ordinateur ne participe plus au compteur.':'Merci : cet ordinateur participe au compteur anonyme.');if(!META.noCount)countUse();}});
 document.addEventListener('click',async ev=>{if(ev.target.id!=='counttest')return;const r=$('#countres');r.textContent='Test en cours…';
   const code=await countCode();const ok=/^[a-z0-9-]+$/.test(code)&&await countHit(code,'test-compteur','Test du compteur');
   if(ok)await countUse();const r2=$('#countres');if(r2)r2.innerHTML=ok?`<b style="color:#2e7d32">✓ Le compteur fonctionne</b> (${esc(countName)}.goatcounter.com).`:`<b style="color:var(--ko)">✗ Le compteur ne répond pas</b> : pas d'internet, réseau filtré, ou adresse du compteur incorrecte (${esc(countName||code)}.goatcounter.com).`;
 });
+
+/* ========== SYNCHRONISATION AUTOMATIQUE (site en ligne ⇄ logiciel) ==========
+   Le suivi est CHIFFRÉ dans l'ordinateur (AES-GCM, clé tirée du code secret de l'enseignant) avant
+   d'être déposé sur Firebase (Google). Sans le code secret, personne ne peut le lire.
+   Fusion élève par élève : la version la plus récente gagne ; les suppressions sont transmises. */
+let SCFG=null,SYNC=null,syncT=null,syncBusy=false,syncState={txt:'',err:false};
+const SKEY='ulis-sync';
+const sLoad=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){return null;}};
+const sSave=()=>{try{if(SYNC)localStorage.setItem(SKEY,JSON.stringify(SYNC));else localStorage.removeItem(SKEY);}catch(e){}};
+const b64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s);};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function syncConfig(){if(SCFG)return SCFG;try{const j=await (await fetch('sync-config.json',{cache:'no-store'})).json();SCFG=j&&j.apiKey&&j.projectId?j:{};}catch(e){SCFG={};}return SCFG;}
+const authURL=(p)=>(SCFG.authBase||'https://identitytoolkit.googleapis.com/v1/')+p+'?key='+encodeURIComponent(SCFG.apiKey);
+const docURL=uid=>(SCFG.dbBase||'https://firestore.googleapis.com/v1/')+'projects/'+SCFG.projectId+'/databases/(default)/documents/suivis/'+encodeURIComponent(uid);
+const AUTHERR={EMAIL_EXISTS:'Un compte existe déjà avec cette adresse : choisissez « J\'ai déjà un compte ».',EMAIL_NOT_FOUND:'Adresse ou mot de passe incorrect.',INVALID_PASSWORD:'Adresse ou mot de passe incorrect.',INVALID_LOGIN_CREDENTIALS:'Adresse ou mot de passe incorrect.',INVALID_EMAIL:'Adresse e-mail incorrecte.',USER_DISABLED:'Ce compte est désactivé.',TOO_MANY_ATTEMPTS_TRY_LATER:'Trop d\'essais : réessayez dans quelques minutes.'};
+async function authCall(path,body){const r=await fetch(authURL(path),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+  if(!r.ok){const m=((j.error&&j.error.message)||'').split(' ')[0];throw new Error(m.startsWith('WEAK_PASSWORD')?'Mot de passe trop court (6 caractères au moins).':(AUTHERR[m]||'Connexion impossible ('+(m||r.status)+').'));}return j;}
+async function idToken(){if(SYNC.idt&&SYNC.exp>Date.now()+60000)return SYNC.idt;
+  const r=await fetch((SCFG.tokenBase||'https://securetoken.googleapis.com/v1/')+'token?key='+encodeURIComponent(SCFG.apiKey),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(SYNC.refresh)});
+  const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status===400){SYNC.lost=true;sSave();}throw new Error('Reconnexion nécessaire');}
+  SYNC.idt=j.id_token;SYNC.refresh=j.refresh_token||SYNC.refresh;SYNC.exp=Date.now()+(+j.expires_in||3600)*1000;sSave();return SYNC.idt;}
+async function deriveKey(code,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['encrypt','decrypt']);return b64(await crypto.subtle.exportKey('raw',k));}
+const aesKey=raw=>crypto.subtle.importKey('raw',unb64(raw),'AES-GCM',false,['encrypt','decrypt']);
+async function gz(str){if(typeof CompressionStream==='undefined')return new TextEncoder().encode(str);return new Uint8Array(await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());}
+async function ungz(u8,zipped){if(!zipped)return new TextDecoder().decode(u8);return await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text();}
+async function seal(obj){const iv=crypto.getRandomValues(new Uint8Array(12)),z=typeof CompressionStream!=='undefined';
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(SYNC.key),await gz(JSON.stringify(obj)));return {iv:b64(iv),data:b64(ct),z};}
+async function unseal(f){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(f.iv)},await aesKey(SYNC.key),unb64(f.data));return JSON.parse(await ungz(new Uint8Array(pt),f.z));}
+async function getDoc(){const r=await fetch(docURL(SYNC.uid),{headers:{Authorization:'Bearer '+await idToken()}});
+  if(r.status===404)return null;if(!r.ok)throw new Error('Lecture impossible ('+r.status+')');const j=await r.json(),F=j.fields||{},s=k=>F[k]&&F[k].stringValue;
+  return {updateTime:j.updateTime,salt:s('salt'),iv:s('iv'),data:s('data'),z:!!(F.z&&F.z.booleanValue)};}
+async function putDoc(fields,prevTime){const q=prevTime?'?currentDocument.updateTime='+encodeURIComponent(prevTime):'?currentDocument.exists=false';
+  const body={fields:{salt:{stringValue:fields.salt},iv:{stringValue:fields.iv},data:{stringValue:fields.data},z:{booleanValue:!!fields.z},maj:{integerValue:String(Date.now())}}};
+  const r=await fetch(docURL(SYNC.uid)+q,{method:'PATCH',headers:{Authorization:'Bearer '+await idToken(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===409||r.status===412||r.status===400&&(await r.clone().text()).includes('FAILED_PRECONDITION'))return 'conflit';
+  if(!r.ok)throw new Error('Envoi impossible ('+r.status+')');return 'ok';}
+/* fusion : renvoie le nombre d'élèves modifiés localement */
+function mergeRemote(o){META.del=META.del||{};let ch=0;const odel=o.del||{};
+  Object.keys(odel).forEach(id=>{if((META.del[id]||0)<odel[id])META.del[id]=odel[id];if(STU[id]&&(STU[id].updated||0)<=odel[id]){delete STU[id];ch++;}});
+  (o.years||[]).forEach(y=>{if(!META.years.includes(y)){META.years.push(y);ch++;}});
+  Object.values(o.stu||{}).forEach(e=>{if(!e||!e.id)return;if((META.del[e.id]||0)>=(e.updated||0))return;const cur=STU[e.id];if(!cur||(cur.updated||0)<(e.updated||0)){migrate(e);STU[e.id]=e;ch++;}});
+  return ch;}
+const localPack=()=>({stu:STU,del:META.del||{},years:META.years||[]});
+function sameAs(o){const a=localPack();return JSON.stringify(Object.keys(a.stu).sort().map(k=>[k,a.stu[k].updated||0]))===JSON.stringify(Object.keys(o.stu||{}).sort().map(k=>[k,o.stu[k].updated||0]))
+  &&JSON.stringify(Object.keys(a.del).sort())===JSON.stringify(Object.keys(o.del||{}).sort())&&JSON.stringify([...a.years].sort())===JSON.stringify([...(o.years||[])].sort());}
+async function syncNow(manual){if(!SYNC||!SYNC.key||SYNC.lost||syncBusy||!loaded||mode==='stopped'||mode==='loading')return;
+  await syncConfig();if(!SCFG.apiKey)return;syncBusy=true;setSync('Synchronisation…');
+  try{for(let essai=0;essai<3;essai++){
+      const d=await getDoc();let remote={stu:{},del:{},years:[]};
+      if(d&&d.data){if(d.salt!==SYNC.salt)throw new Error('Le code secret a changé sur un autre poste : reconnectez-vous.');
+        try{remote=await unseal(d);}catch(e){throw new Error('Code secret incorrect : déconnectez puis reconnectez cet ordinateur.');}}
+      const ch=mergeRemote(remote);if(ch){persist();renderYears();renderAll();}
+      if(d&&d.data&&sameAs(remote)){setSync('');break;}
+      const sealed=await seal(localPack());const res=await putDoc({salt:SYNC.salt,...sealed},d&&d.updateTime);
+      if(res==='ok'){setSync('');break;}}
+    SYNC.last=Date.now();sSave();setSync('');if(manual)toast('Suivi synchronisé.');}
+  catch(e){setSync(navigator.onLine===false?'Pas d\'internet : la synchronisation reprendra toute seule.':e.message,true);}
+  syncBusy=false;renderSyncCard();}
+function syncSoon(){if(!SYNC||!SYNC.key)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),4000);}
+function setSync(t,err){syncState={txt:t,err:!!err};renderSyncCard();}
+function renderSyncCard(){const el=$('#synccard');if(!el)return;if(!SCFG||!SCFG.apiKey||mode==='loading'){el.hidden=true;return;}el.hidden=false;
+  if(!SYNC||!SYNC.key){el.innerHTML=`<b>☁ Synchronisation automatique : désactivée sur ${WEB?'ce navigateur':'cet ordinateur'}.</b> Activez-la pour retrouver le même suivi sur le site en ligne et dans le logiciel, sur tous vos postes (suivi chiffré avec votre code secret). <button class="btn" id="syncon">Activer la synchronisation</button>`;return;}
+  const last=SYNC.last?new Date(SYNC.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
+  el.innerHTML=`<b>☁ Synchronisé</b> avec ${esc(SYNC.email)}${last?' · dernière synchronisation à '+last:''}${syncState.txt?` · <span style="${syncState.err?'color:var(--ko);font-weight:700':''}">${esc(syncState.txt)}</span>`:''} <button class="lnk" id="syncgo" type="button">synchroniser maintenant</button> · <button class="lnk" id="syncoff" type="button">déconnecter ${WEB?'ce navigateur':'cet ordinateur'}</button>${SYNC.lost?' <b style="color:var(--ko)">Reconnexion nécessaire.</b> <button class="btn" id="syncon">Se reconnecter</button>':''}`;}
+function openSyncDlg(){const was=SYNC&&SYNC.email||'';
+  $('#dprtbox').innerHTML=`<h3 id="dprth">☁ Synchronisation automatique</h3>
+  <p class="lead" style="font-size:15.5px;margin:4px 0 8px">Le même suivi sur le <b>site en ligne</b> et dans le <b>logiciel</b>, sur tous vos ordinateurs : ce que vous validez en classe apparaît chez vous. Le suivi est <b>chiffré</b> avec votre code secret avant de partir sur internet : personne d'autre ne peut lire les prénoms ni les résultats.</p>
+  <div class="seg" id="synmode" style="margin-top:0"><button type="button" data-m="in" aria-pressed="true">J'ai déjà un compte</button><button type="button" data-m="up" aria-pressed="false">Créer mon compte (première fois)</button></div>
+  <label class="f" for="synmail">Adresse e-mail</label><input class="t" id="synmail" type="email" value="${esc(was)}" autocomplete="username">
+  <label class="f" for="synpw">Mot de passe du compte</label><input class="t" id="synpw" type="password" autocomplete="current-password">
+  <label class="f" for="syncode">Code secret de chiffrement <span class="meta">(différent du mot de passe ; le même sur tous vos postes)</span></label><input class="t" id="syncode" type="password" autocomplete="off">
+  <p class="note" style="margin:6px 0 0">⚠️ Notez ce code secret en lieu sûr : sans lui, le suivi en ligne ne peut pas être relu (votre suivi sur cet ordinateur, lui, est toujours conservé).</p>
+  <div class="status" id="synstat" aria-live="polite"></div>
+  <div class="foot"><button class="btn" id="synforgot" style="margin-right:auto">Mot de passe oublié</button><button class="btn" data-close>Annuler</button><button class="btn pri" id="synok">Activer</button></div>`;
+  openDlg('dprt');}
+async function syncActivate(){const mail=$('#synmail').value.trim(),pw=$('#synpw').value,code=$('#syncode').value,up=$('#synmode [aria-pressed=true]').dataset.m==='up',st=$('#synstat');
+  if(!mail||!pw||code.length<6){st.textContent='Remplissez les trois cases (code secret : 6 caractères au moins).';return;}
+  $('#synok').disabled=true;st.textContent='Connexion…';
+  try{await syncConfig();const j=await authCall(up?'accounts:signUp':'accounts:signInWithPassword',{email:mail,password:pw,returnSecureToken:true});
+    SYNC={email:j.email||mail,uid:j.localId,refresh:j.refreshToken,idt:j.idToken,exp:Date.now()+(+j.expiresIn||3600)*1000};
+    const d=await getDoc();let salt=d&&d.salt;
+    if(!salt){salt=b64(crypto.getRandomValues(new Uint8Array(16)));}
+    st.textContent='Préparation du chiffrement…';SYNC.salt=salt;SYNC.key=await deriveKey(code,unb64(salt));
+    if(d&&d.data){try{await unseal(d);}catch(e){SYNC=null;throw new Error('Code secret incorrect pour ce compte.');}}
+    sSave();closeDlg('dprt');toast('Synchronisation activée.');renderSyncCard();await syncNow(true);}
+  catch(e){st.textContent=e.message;if(SYNC&&!SYNC.key)SYNC=null;}
+  const b=$('#synok');if(b)b.disabled=false;}
+document.addEventListener('click',async ev=>{
+  if(ev.target.id==='syncon'){openSyncDlg();return;}
+  if(ev.target.id==='syncgo'){syncNow(true);return;}
+  if(ev.target.id==='syncoff'){SYNC=null;sSave();setSync('');toast('Synchronisation désactivée sur '+(WEB?'ce navigateur':'cet ordinateur')+'. Le suivi local est conservé.');return;}
+  const m=ev.target.closest('#synmode button');if(m){$$('#synmode button').forEach(x=>x.setAttribute('aria-pressed',x===m));return;}
+  if(ev.target.id==='synok'){syncActivate();return;}
+  if(ev.target.id==='synforgot'){const mail=$('#synmail').value.trim();if(!mail){$('#synstat').textContent='Tapez d\'abord votre adresse e-mail.';return;}
+    try{await syncConfig();await authCall('accounts:sendOobCode',{requestType:'PASSWORD_RESET',email:mail});$('#synstat').textContent='Un e-mail pour changer le mot de passe a été envoyé à '+mail+'.';}catch(e){$('#synstat').textContent=e.message;}}
+});
+window.addEventListener('focus',()=>{if(SYNC&&SYNC.key&&(!SYNC.last||Date.now()-SYNC.last>15000))syncNow();});
+window.addEventListener('online',()=>syncSoon());
+async function syncStart(){SYNC=sLoad();await syncConfig();renderSyncCard();if(SYNC&&SYNC.key)syncNow();setInterval(()=>syncNow(),60000);}
 
 /* ========== LECTEUR ========== */
 const V={file:null,p:1,zoom:1,cache:{},task:null};
@@ -1324,7 +1447,7 @@ function openDoc(file,p){
 async function show(){
   if(!window.pdfjsLib){vmsg('Le lecteur ne peut pas démarrer ici. Utilisez « Télécharger ».');return;}
   const file=V.file;if(!V.cache[file])vmsg('Chargement du document…');
-  try{if(!V.cache[file])V.cache[file]=await pdfjsLib.getDocument({url:'docs/'+file}).promise;}catch(e){vmsg('Impossible d\'ouvrir ce document.');return;}
+  try{if(!V.cache[file]){let src={url:'docs/'+file};try{const h=await fetch('docs/'+file,{method:'HEAD'});if(!h.ok)src={data:new Uint8Array((await srcBytes(file)).slice(0))};}catch(e){}V.cache[file]=await pdfjsLib.getDocument(src).promise;}}catch(e){vmsg('Impossible d\'ouvrir ce document.');return;}
   if(V.file!==file)return;const pdf=V.cache[file],n=pdf.numPages;V.p=Math.max(1,Math.min(n,V.p));
   $('#vin').value=V.p;$('#vprev').disabled=V.p<=1;$('#vnext').disabled=V.p>=n;
   $('#vl').textContent=(file.startsWith('edl/edl-2.')?'Classeur ':'')+plabel(file,V.p)+' / '+n;
