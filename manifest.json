@@ -1,8 +1,8 @@
 {
  "format": "ulis-maj",
- "version": "2.14",
+ "version": "2.15",
  "date": "26/12/2026",
- "notes": "Étude de la langue : 59 nouvelles notions du CP à la 6e avec leurs fiches, leur évaluation de départ et leurs corrigés ; progression personnalisable (classe ou élève, niveaux, notions de l'enseignant), programmation par période, impressions, accès aux notions par niveau ; guide et progression complétés.",
+ "notes": "Numération, calcul, résolution de problèmes, géométrie, lecture : 71 nouvelles notions du programme avec leurs fiches (leçon, exercices, tests A B C, corrigés, LireCouleur) et une évaluation de départ par niveau ; progression personnalisable, programmation, impressions et accès aux notions par niveau dans chaque matière ; guides et progressions complétés. Étude de la langue : réglage « Mon dispositif ».",
  "files": {
   "compteur.json": {
    "sha256": "ada468f071b79e44eac033a7185fe80412b06026da1e8aa411259b37b38197ac",
@@ -37,8 +37,8 @@
    "size": 3201144
   },
   "docs/cp/guide.pdf": {
-   "sha256": "e81646ce9ec0d20f156a9cad4ea534e87fb2bb434b9c2ca6f62bbf79d0bfe93f",
-   "size": 160885
+   "sha256": "3c31c1e7d7d3ba5583df3916e0be8353a0c197af8c3ca9701acc558a5dee04fc",
+   "size": 168558
   },
   "docs/cp/memos-lc.pdf": {
    "sha256": "cbaa880f9bc150fac400236f7c0701b0b04a03e951c6f302bfdae5df34a182d3",
@@ -51,8 +51,8 @@
    "parts": 2
   },
   "docs/cp/progression.pdf": {
-   "sha256": "367ad3a17e76f0eda30e16c13bb831b13e4fd56af60ef657321156dc48c0d525",
-   "size": 111910
+   "sha256": "5ac1fba51839eaeb5e3c03d1c866a9712a4c8d41f9dc30958ab3677fe861389a",
+   "size": 92514
   },
   "docs/cp/tests-corriges.pdf": {
    "sha256": "a3f46b69225ed02fee54bc1f4ab34efde690f65a11cb13ead46d51a1ef471ccd",
@@ -67,8 +67,8 @@
    "size": 2182689
   },
   "docs/edl/edl-0.0-guide.pdf": {
-   "sha256": "ea002d234248642bde382754efa2e9d9a951e343d40b55271df28d9f109d116a",
-   "size": 87580
+   "sha256": "67b822f59c3ad8f6671046037dfcee8fffd2fdf73a90fa93ea9458143acaa429",
+   "size": 117022
   },
   "docs/edl/edl-0.1-progression.pdf": {
    "sha256": "e929ebd0e053500cd32ca817c1df841a118e99dce037ccce9942a2cfc1fbca7d",
@@ -103,8 +103,8 @@
    "size": 394072
   },
   "docs/edl/edl-1.3-evaluation-nouvelles-notions-corrige.pdf": {
-   "sha256": "c5d763609c408a5dfb2cd4771da0e76d3896476c45d54ec6e0f336e928afa172",
-   "size": 45066
+   "sha256": "923d8a570fd5ff59e4d2f3b12c8d24560fa3976bd209f24da3356426d4f3d1c6",
+   "size": 75948
   },
   "docs/edl/edl-2.0-parcours-niveau1-lc.pdf": {
    "sha256": "5f4496abe14e84d1e103749f84efc5ba70a68382b23c4b960f9c1bb4f668dcb7",
@@ -185,8 +185,8 @@
    "size": 2246913
   },
   "docs/geo/guide.pdf": {
-   "sha256": "5ddca75679b64ca2f673737659443eab08e14723de4781076fd9d2b57e97f9fb",
-   "size": 140991
+   "sha256": "c449dd944c8437af7ca05fb46c80dacbf3265a1c38d45506adbe7d9df4210eb6",
+   "size": 240021
   },
   "docs/geo/memo-lc.pdf": {
    "sha256": "7fe3579f774724c55dfdc7181e775f44b80543360f3ee1b423bc457d228c75e6",
@@ -198,8 +198,8 @@
    "size": 8388414
   },
   "docs/geo/progression.pdf": {
-   "sha256": "e58310444a68776b8138eea9012118428a4afbd6dc517afe27545f244e1e2038",
-   "size": 55110
+   "sha256": "72b5571fa3ba1178195c5d507c842fcbd7269cbaadcd53101185fbfaa3ad9bbc",
+   "size": 78060
   },
   "docs/geo/tests-lc.pdf": {
    "sha256": "fb053b5aae05448c73bd264711a94499894e4b2706e053f8bf3dcef417755832",
@@ -314,8 +314,8 @@
    "size": 76305
   },
   "docs/lec/livret.pdf": {
-   "sha256": "0f1a937d347096f5949ab040c03c4c273b6b2980cb550312d7e055167e326ecf",
-   "size": 134656
+   "sha256": "cce7573a4ce1ca6da1584c97665fceee188a38347b891fa99a09457a775b62c7",
+   "size": 237094
   },
   "docs/num/ceintures-lc.pdf": {
    "sha256": "e4c136753e4baca2397840bcc27daabdce0781b46070360cfc03d28b5167fdad",
@@ -356,16 +356,16 @@
    "size": 203497
   },
   "docs/num/guide.pdf": {
-   "sha256": "0d411ac5423c0ad85cbdad2880bd32a25898c0ee023b7a974cdc509882996399",
-   "size": 126637
+   "sha256": "647eaeca2fc25751eee574b92e34aec65ab6a78bdcf9785ec4b96aa6ef15b049",
+   "size": 203832
   },
   "docs/num/progression-cycles.pdf": {
-   "sha256": "c0b413f9c26b6ab1deccc7fd6d6ef70dbb28504b0cc276a4cb5428c9ca240295",
-   "size": 158798
+   "sha256": "b4509081ffafcce7410b35c60e044d254987c2552b3d850cfc54b1ccf792e9e2",
+   "size": 186099
   },
   "docs/num/progression.pdf": {
-   "sha256": "ea4fee2819a612d88bcd52d76e269685b22a522219ede0c5df1e48bbbef57e8f",
-   "size": 108930
+   "sha256": "828f960f72e912d7c43fd89338a0c3804afa89e548b66d1117dd607dc8f8f0f1",
+   "size": 136260
   },
   "docs/num/tests-corriges.pdf": {
    "sha256": "5f43067c6da17c6cd6f74c3aae9b89da921c64a30bb58d7a6be87bc28cc0add6",
@@ -406,8 +406,8 @@
    "size": 1097244
   },
   "docs/rdp/guide.pdf": {
-   "sha256": "7c57f0a3433b530ceb4078d9137d4152f0d092b2b5cab48a31966f026075054f",
-   "size": 180626
+   "sha256": "9629472c255ee99c598d60d64a5300658b05fe31ba0b554ac41f4d4e9ce9e6ea",
+   "size": 226071
   },
   "fonts/andika-latin-400-normal.woff": {
    "sha256": "abd8023b0afaae474ac3ffcaaa2ae9d76e0ec90727c5ff89633606acc368be7d",
@@ -426,8 +426,8 @@
    "size": 36461
   },
   "index.html": {
-   "sha256": "a89f83dd888adbccd0a003d31052253b536a43cebe929f996c30f4a36c470efb",
-   "size": 289422
+   "sha256": "a5ed662e308696f24e01db20455540b00b1f590fdd0420efad850ceaaf8198d7",
+   "size": 364847
   },
   "lib/pdf-lib.min.js": {
    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
@@ -450,8 +450,168 @@
    "size": 86
   },
   "version.json": {
-   "sha256": "af8ab4409ed5b270dcb7bcabac642371c9eaccf57590b24564889a5faa6c1ec7",
+   "sha256": "2b675ed32db85ce31a820c553f54dafc3fc353a07f418411c740920999f49db2",
    "size": 18
+  },
+  "docs/num/nouvelles-notions-BC-lc.pdf": {
+   "sha256": "2874cc76282c8dee5be6d3cecd3c9a669b7abc968dc4967fc42debe4a94147bd",
+   "size": 1067891
+  },
+  "docs/num/nouvelles-notions-BC.pdf": {
+   "sha256": "b25370f4c3311a6f9b7a0db003c308d53524253771eeec28cbbf239d2f99de48",
+   "size": 1025107
+  },
+  "docs/num/nouvelles-notions-corriges.pdf": {
+   "sha256": "0fee529b5a9a71f2c67a84ef84db2fdec40a1626656dda5a506102e27e0f9968",
+   "size": 148751
+  },
+  "docs/num/nouvelles-notions-evaluation-lc.pdf": {
+   "sha256": "527720b8b476ee75aa7e9a3aaa92167b7bf3885b27fcb414519b58f17a94ac93",
+   "size": 58575
+  },
+  "docs/num/nouvelles-notions-evaluation.pdf": {
+   "sha256": "9c043f625b1820c679d1384b075d627c4043d2764fe43ac4c3b9bf585ac6e5d2",
+   "size": 53377
+  },
+  "docs/num/nouvelles-notions-lc.pdf": {
+   "sha256": "f4558d1c847a6477452105d6bfef0f91e0a81fcbf12c5e234a286d5a424b8b8b",
+   "size": 818271
+  },
+  "docs/num/nouvelles-notions-mode-emploi.pdf": {
+   "sha256": "1c04f20f042807d1e88f737842f3c00f6a6673ae07ba5994886b899804fa531a",
+   "size": 62793
+  },
+  "docs/num/nouvelles-notions.pdf": {
+   "sha256": "2f129a326bd4f15ec7b605c94b0c1360cd7a39089f403c28d9a0808dd594e909",
+   "size": 776716
+  },
+  "docs/cp/nouvelles-notions-BC-lc.pdf": {
+   "sha256": "8b7181b448f1e0dd1617ebe8ab449471d48dc6347ad1eee92111a66e00361ab7",
+   "size": 1822908
+  },
+  "docs/cp/nouvelles-notions-BC.pdf": {
+   "sha256": "7a87e997d264f6410b51e3d942d66c48db2cb4802084b4342c36d1f077b1c6c1",
+   "size": 1767402
+  },
+  "docs/cp/nouvelles-notions-corriges.pdf": {
+   "sha256": "3569d4298b8d164e4652cc704b208179deefdf71892a5485471e9114ede4b8d1",
+   "size": 224476
+  },
+  "docs/cp/nouvelles-notions-evaluation-lc.pdf": {
+   "sha256": "56cb2d735809af814ac7bc638a9e15de53237a214bdba388551fc968130ee96d",
+   "size": 104252
+  },
+  "docs/cp/nouvelles-notions-evaluation.pdf": {
+   "sha256": "64b97b446e21d159161c6031ec314892e72a731656fa874bada2c258a07b70a9",
+   "size": 97788
+  },
+  "docs/cp/nouvelles-notions-lc.pdf": {
+   "sha256": "3fec2856efd8c5975277c3cbc602526c245e00d19b34bf0339a957f3bbf1a6cc",
+   "size": 1408247
+  },
+  "docs/cp/nouvelles-notions-mode-emploi.pdf": {
+   "sha256": "4c6abe9928bf6f2c5e5f8adeffa7b9d484e1eebe610fb1fac24e187b3eb195ab",
+   "size": 66022
+  },
+  "docs/cp/nouvelles-notions.pdf": {
+   "sha256": "2236d16234aaeb3f3491238711a02884a9d041be5192a3a79116314b0dcadc30",
+   "size": 1357240
+  },
+  "docs/rdp/nouvelles-notions-BC-lc.pdf": {
+   "sha256": "3d2d4b39ae4f784d9b8a5123f3daeff3fa8f89b82ead8d803241e38de409df8f",
+   "size": 2083394
+  },
+  "docs/rdp/nouvelles-notions-BC.pdf": {
+   "sha256": "b61d4c1fac186aa98cdea9067e751ffc6b126e6256b2aa934c812a740390d938",
+   "size": 1974577
+  },
+  "docs/rdp/nouvelles-notions-corriges.pdf": {
+   "sha256": "01f0c056793341b8c450dc0524378e928fe2878593cff08197184b1f673f155c",
+   "size": 251989
+  },
+  "docs/rdp/nouvelles-notions-evaluation-lc.pdf": {
+   "sha256": "950dd108c19dc3e78e3bbbe739d24c79dc607900a5b4dd902e7667bf6d913d60",
+   "size": 121311
+  },
+  "docs/rdp/nouvelles-notions-evaluation.pdf": {
+   "sha256": "3fa5fdcb7ea1bf32754d6561b0e7b03c790c2ddd0862d38537a0eb004eec540b",
+   "size": 109865
+  },
+  "docs/rdp/nouvelles-notions-lc.pdf": {
+   "sha256": "b48eff3724b78b9fdde80952107f6e83dad851c4430eba9d75b36ec337da8cda",
+   "size": 1632002
+  },
+  "docs/rdp/nouvelles-notions-mode-emploi.pdf": {
+   "sha256": "9dde57d6f5812f7a6010d0cf31213e1c26cbd6f26d385e07f7454ffc9a69c54e",
+   "size": 67410
+  },
+  "docs/rdp/nouvelles-notions.pdf": {
+   "sha256": "456dc02a0184d83c095436e1dd9d9b82718854ff4056e8a1621039123c71b8fd",
+   "size": 1522886
+  },
+  "docs/geo/nouvelles-notions-BC-lc.pdf": {
+   "sha256": "de80aae6f1a96c442c23ec927b1d36e2f4f40c248ee5ac425042f9662752cfe5",
+   "size": 5035953
+  },
+  "docs/geo/nouvelles-notions-BC.pdf": {
+   "sha256": "ed4fad1cd6dcbd53093904220f0edb146a9f6d652f7100b553e8d9b3aafff85b",
+   "size": 4841471
+  },
+  "docs/geo/nouvelles-notions-corriges.pdf": {
+   "sha256": "04cd099ac9a648cda061582de1f67efc17b5dfd16362a975d86e4f5beaab137f",
+   "size": 509323
+  },
+  "docs/geo/nouvelles-notions-evaluation-lc.pdf": {
+   "sha256": "be880bb229096387dd15a155292e39039b0cdee4dda68e1d9a497d951b31e530",
+   "size": 291699
+  },
+  "docs/geo/nouvelles-notions-evaluation.pdf": {
+   "sha256": "ef5611672550dff8b87f628c87ea483e1218e2ffe9708752feeaf49c1093db12",
+   "size": 271861
+  },
+  "docs/geo/nouvelles-notions-lc.pdf": {
+   "sha256": "7cd8dbbf38f366e93d7f06f961fed2174c3206eef6eb49620ed09b7175c39570",
+   "size": 3953296
+  },
+  "docs/geo/nouvelles-notions-mode-emploi.pdf": {
+   "sha256": "a2d682ffdce2e8f361a53de77d20a637e3aa8d4a1394c06ccb3e28fbdec3ebcd",
+   "size": 74594
+  },
+  "docs/geo/nouvelles-notions.pdf": {
+   "sha256": "19958945e103f526b48cf1caacdb0b7287c7631bcfaf954975ee0a4af7639426",
+   "size": 3758426
+  },
+  "docs/lec/nouvelles-notions-BC-lc.pdf": {
+   "sha256": "568050fa3c9afce8da26f64e32a7fcdc1a4f889d137c3b0e8577797f50f5493b",
+   "size": 2201965
+  },
+  "docs/lec/nouvelles-notions-BC.pdf": {
+   "sha256": "902500dac8518bcfe581664e1bc83a91deb82dc3b2f7e84fa656fe38f6de05cd",
+   "size": 2042417
+  },
+  "docs/lec/nouvelles-notions-corriges.pdf": {
+   "sha256": "0e1920cdf1c64e1732656e9455e017f42c923a1290318360406c4fa56e0f5e55",
+   "size": 160884
+  },
+  "docs/lec/nouvelles-notions-evaluation-lc.pdf": {
+   "sha256": "7de8a6bb1e451844c34a50bff45c3fdc8735334dfc0a2f74f0d8962e707020fa",
+   "size": 161108
+  },
+  "docs/lec/nouvelles-notions-evaluation.pdf": {
+   "sha256": "47d4654a011d3502a2380426ac32a8a22d7d7448883448821cb05f7047b52a2b",
+   "size": 139084
+  },
+  "docs/lec/nouvelles-notions-lc.pdf": {
+   "sha256": "cdd7cf36e3bc0161d4cb0bcfa2a5d3124a8bf24abccea18e1bf7efebc18bd0a2",
+   "size": 1613527
+  },
+  "docs/lec/nouvelles-notions-mode-emploi.pdf": {
+   "sha256": "a45a530bf1797ef6a130dd503fcf489caa3d1fdb251d553b9b89ff8d462aa8bb",
+   "size": 60244
+  },
+  "docs/lec/nouvelles-notions.pdf": {
+   "sha256": "13e551025857e211263362eb5730d67ec912f2d2cd606d8d537dd67878eb848c",
+   "size": 1475873
   }
  }
 }
