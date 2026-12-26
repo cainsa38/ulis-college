@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon espace élève · ULIS</title>
+<link rel="icon" href="icone-256.png">
+<style>
+@font-face{font-family:'Andika';font-weight:400;font-display:swap;src:url('fonts/andika-latin-400-normal.woff') format('woff')}
+@font-face{font-family:'Andika';font-weight:700;font-display:swap;src:url('fonts/andika-latin-700-normal.woff') format('woff')}
+:root{--bg:#F6F3EA;--paper:#fff;--ink:#1D1D1B;--mute:#5d5a52;--line:#d9d3c4;--ok:#2e7d32;--okb:#e3f4e1;--ko:#c2410c;--kob:#fde9df;--c:#0F9D8A;--hl:#FFE680;--focus:#1d4fd8}
+*{box-sizing:border-box}
+html{font-size:20px}body.big{font-size:23px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Andika,Verdana,Arial,sans-serif;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--paper);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:20}
+header.top .logo{display:flex;gap:3px}header.top .logo i{width:6px;height:22px;border-radius:3px;display:block}
+header.top h1{font-size:1.05rem;margin:0 auto 0 4px}
+.tb{min-height:48px;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:4px 14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.tb[aria-pressed=true]{border-color:var(--ink);background:#FFF4C2}
+main{max-width:980px;margin:0 auto;padding:18px 16px 120px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:18px 20px;margin:0 0 16px}
+.btn{min-height:56px;border:2px solid var(--ink);background:var(--paper);border-radius:16px;padding:6px 20px;font-weight:700;font-size:1rem}
+.btn.pri{background:var(--ink);color:#fff}.btn.big{font-size:1.15rem;min-height:64px;padding:8px 28px}
+.btn:disabled{opacity:.45;cursor:default}
+.lead{color:var(--mute);margin:.2em 0 .8em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:3px solid var(--c);background:var(--paper);border-radius:22px;padding:16px 18px;min-height:150px}
+.tile h2{margin:0;font-size:1.2rem;display:flex;align-items:center;gap:8px}.tile h2 i{width:16px;height:16px;border-radius:50%;background:var(--c);display:inline-block}
+.tile .nx{font-size:.88rem;color:var(--mute)}
+.bar{height:14px;border-radius:7px;background:#eee8d8;width:100%;overflow:hidden}.bar b{display:block;height:100%;background:var(--c)}
+.plist{list-style:none;padding:0;margin:0}
+.plist li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:2px solid transparent}
+.plist li+li{border-top:1px solid #eee5d3}
+.plist li.cur{border:3px solid var(--c);background:#FFFDF4}
+.st{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2px solid var(--line);background:#fff}
+.st.ok{background:var(--ok);border-color:var(--ok);color:#fff}.st.cours{background:#FFE7A3;border-color:#D9A400}.st.passe{background:#F5D0C0;border-color:var(--ko)}
+.plist .t{flex:1}.plist small{display:block;color:var(--mute);font-size:.8rem}
+.tag{font-size:.75rem;border-radius:8px;padding:1px 8px;background:#eee8d8;margin-left:6px;white-space:nowrap}
+.tag.pap{background:#E8E2FF}.tag.web{background:#DDF3EC}
+.stepcard{border:3px solid var(--c);border-radius:22px;padding:16px 20px;background:#fff;margin:0 0 16px}
+.stepcard h2{margin:.1em 0 .3em;font-size:1.25rem}
+.paper{display:flex;gap:14px;align-items:flex-start;background:#F3F0FF;border:2px dashed #7a68c9;border-radius:16px;padding:12px 16px;margin:10px 0}
+.paper svg{flex:none}
+/* exercices */
+.exh{display:flex;align-items:flex-start;gap:12px;margin:0 0 10px}
+.exh .num{flex:none;width:42px;height:42px;border-radius:12px;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center}
+.exh h2{font-size:1.1rem;margin:4px 0 0;flex:1}
+.say{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:1.2rem}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.dots i{width:16px;height:16px;border-radius:50%;background:#e6dfcd;display:block}.dots i.ok{background:var(--ok)}.dots i.ko{background:var(--ko)}.dots i.cur{outline:3px solid var(--ink)}.dots i.done{background:#8c8778}
+.q{font-size:1.2rem;margin:6px 0 14px;line-height:1.6}
+.q .blank,.blank{display:inline-block;min-width:3em;border-bottom:3px solid var(--ink);margin:0 .2em}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:60px;min-width:90px;border:3px solid var(--line);background:#fff;border-radius:16px;padding:8px 18px;font-size:1.1rem;font-weight:700}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.ko{background:var(--kob);border-color:var(--ko);text-decoration:line-through}
+.opt.sel{border-color:var(--ink);background:#FFF4C2}
+.inp{font-size:1.15rem;min-height:52px;border:3px solid var(--ink);border-radius:12px;padding:4px 12px;min-width:7em;max-width:100%;background:#fff}
+.inp.ok{border-color:var(--ok);background:var(--okb)}.inp.ko{border-color:var(--ko);background:var(--kob)}
+.inp.w{width:min(100%,560px)}
+textarea.inp{width:100%;min-height:140px;line-height:1.5}
+.fb{border-radius:16px;padding:12px 16px;margin:14px 0 0;font-size:1.02rem}
+.fb.ok{background:var(--okb);border:2px solid var(--ok)}.fb.ko{background:var(--kob);border:2px solid var(--ko)}.fb.info{background:#EAF2FF;border:2px solid #7aa1e6}
+.fb .hint{margin-top:6px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.word{display:inline-block;border:2px solid transparent;border-radius:10px;padding:0 4px;margin:2px 0;cursor:pointer;background:#fff}
+.word:hover{border-color:var(--line)}.word.sel{background:var(--hl);border-color:#b89700}.word.ok{background:var(--okb);border-color:var(--ok)}.word.ko{background:var(--kob);border-color:var(--ko)}.word.miss{border-color:var(--ok);border-style:dashed}
+.relie{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}
+.relie .opt{text-align:left;font-weight:400;min-height:56px}
+.relie .opt.done{opacity:.6}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin:0 0 12px}
+.fig{display:flex;justify-content:center;margin:0 0 12px;overflow:auto}.fig svg,.q svg{max-width:100%;height:auto}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.92em;margin:0 .15em}.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.hl{background:var(--hl);border-radius:4px;padding:0 2px}.hl2{text-decoration:underline;text-decoration-thickness:3px}
+/* leçon */
+.lecon .box{border:2px solid var(--line);border-radius:16px;padding:10px 16px;margin:0 0 12px;background:#fff}
+.lecon .box h4{margin:0 0 6px;font-size:1rem;color:var(--c)}
+.lecon .ret{border-color:var(--c);border-width:3px;background:#FFFDF4}
+.lecon .vis{background:#FFFDF4}
+.vr{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;margin:6px 0}
+.vc{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:6px 12px;min-width:90px;text-align:center}
+.vc.yes{background:var(--okb);border-color:var(--ok)}.vc.no{background:var(--kob);border-color:var(--ko)}
+.vt{font-weight:700}.vb{font-size:.82rem;color:#333}.va{align-self:center;font-size:1.4rem;font-weight:700}.vn{text-align:center;font-size:.92rem}
+.tab{border-collapse:collapse}.tab td,.tab th,.dt td,.dt th{border:2px solid var(--ink);padding:4px 10px;text-align:center}
+.txtb{background:#FAFAF7;border:2px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left}
+/* résultat */
+.score{font-size:2.2rem;font-weight:700}
+.res-ok{color:var(--ok)}.res-ko{color:var(--ko)}
+.corr li{margin:4px 0}
+/* minuteur */
+#tt{position:fixed;right:14px;bottom:14px;z-index:40;background:var(--paper);border:2px solid var(--ink);border-radius:22px;padding:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px}
+#tt[hidden]{display:none}
+#tt .mini{border:0;background:none;padding:0;display:flex;align-items:center;gap:8px;font-weight:700}
+.ttbig{display:flex;flex-direction:column;align-items:center;gap:10px}
+.durs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.durs button{min-width:74px}
+.ovl{position:fixed;inset:0;background:rgba(20,20,18,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto}
+.ovl[hidden]{display:none}
+.ovl .card{max-width:720px;width:100%}
+.ring{animation:ring .5s ease-in-out 6}
+@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.flu{font-size:1.25rem;line-height:2}
+.flu .word{margin:0 1px}
+/* LireCouleur */
+.c0{color:#1d4fd8}.c1{color:#d62828}.cm{color:#a3a3a3}
+.login{max-width:560px;margin:6vh auto}
+.code{font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;width:100%}
+.netmsg{font-size:.85rem;color:var(--mute)}
+.wait{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:600px){html{font-size:18px}.relie{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top" id="top" hidden>
+  <span class="logo" aria-hidden="true"><i style="background:#E4572E"></i><i style="background:#3A86C8"></i><i style="background:#43A047"></i><i style="background:#8E5CC2"></i></span>
+  <h1 id="hello">Mon espace</h1>
+  <button class="tb" id="bhome" type="button">🏠 Accueil</button>
+  <button class="tb" id="btimer" type="button">⏱ Minuteur</button>
+  <button class="tb" id="blc" type="button" aria-pressed="false" title="Syllabes en couleur">🎨 Syllabes</button>
+  <button class="tb" id="bbig" type="button" aria-pressed="false" title="Écrire plus gros">A+</button>
+  <button class="tb" id="bout" type="button">Quitter</button>
+</header>
+<main id="app"><div class="card login"><span class="wait"></span> Chargement…</div></main>
+<div id="tt" hidden></div>
+<div class="ovl" id="ovl" hidden><div class="card" id="ovlbox" role="dialog" aria-modal="true"></div></div>
+<script>
+(()=>{
+'use strict';
+/* =====================================================================
+   ESPACE ÉLÈVE EN LIGNE
+   - L'élève entre son code (donné par son professeur).
+   - Son travail (préparé par le logiciel de son professeur) est lu sur internet, CHIFFRÉ avec ce code.
+   - Ses résultats repartent CHIFFRÉS vers le logiciel du professeur, qui les enregistre sur son ordinateur.
+   ===================================================================== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUBJ={edl:{n:'Étude de la langue',c:'#E4572E'},lec:{n:'Lecture',c:'#0F9D8A'},num:{n:'Numération',c:'#8E5CC2'},cp:{n:'Calcul',c:'#3A86C8'},rdp:{n:'Résolution de problèmes',c:'#D81B60'},geo:{n:'Géométrie',c:'#43A047'}};
+const ORDER=['edl','lec','num','cp','rdp','geo'];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const shuffle=(a,seed)=>{a=a.slice();let s=seed||Math.random()*1e9|0;const r=()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=(a,k)=>a[((k%a.length)+a.length)%a.length];
+
+/* ---------- chiffrement (le même que dans le logiciel du professeur) ---------- */
+const b64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s);};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const normCode=c=>String(c||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'');
+async function sha(s){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');}
+async function webIds(code){const c=normCode(code),tok=await sha('ulis-eleve|'+c);
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('ulis-eleve-sel|'+tok),iterations:120000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['encrypt','decrypt']);
+  return {tok,key:b64(await crypto.subtle.exportKey('raw',key))};}
+const aesKey=raw=>crypto.subtle.importKey('raw',unb64(raw),'AES-GCM',false,['encrypt','decrypt']);
+async function gz(str){if(typeof CompressionStream==='undefined')return new TextEncoder().encode(str);return new Uint8Array(await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());}
+async function ungz(u8,z){if(!z)return new TextDecoder().decode(u8);return await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text();}
+async function seal(obj,key){const iv=crypto.getRandomValues(new Uint8Array(12)),z=typeof CompressionStream!=='undefined';const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(key),await gz(JSON.stringify(obj)));return {iv:b64(iv),data:b64(ct),z};}
+async function unseal(f,key){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(f.iv)},await aesKey(key),unb64(f.data));return JSON.parse(await ungz(new Uint8Array(pt),f.z));}
+let SCFG=null;
+async function cfg(){if(SCFG)return SCFG;try{SCFG=await (await fetch('sync-config.json',{cache:'no-store'})).json();}catch(e){SCFG={};}return SCFG;}
+const docURL=(col,id)=>(SCFG.dbBase||'https://firestore.googleapis.com/v1/')+'projects/'+SCFG.projectId+'/databases/(default)/documents/'+col+'/'+encodeURIComponent(id);
+async function getDoc(col,id){const r=await fetch(docURL(col,id),{cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw new Error('net '+r.status);const j=await r.json(),F=j.fields||{},s=k=>F[k]&&F[k].stringValue;return {iv:s('iv'),data:s('data'),z:!!(F.z&&F.z.booleanValue)};}
+async function putRetour(id,f){const body={fields:{iv:{stringValue:f.iv},data:{stringValue:f.data},z:{booleanValue:!!f.z},maj:{integerValue:String(Date.now())}}};
+  const r=await fetch(docURL('retours',id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('net '+r.status);}
+
+/* ---------- LireCouleur : syllabes en couleur, lettres muettes en gris ---------- */
+const VW='aeiouyàâäéèêëîïôöùûüœæ',isV=c=>!!c&&VW.includes(c.toLowerCase());
+const INSEP=new Set('bl cl fl gl pl br cr dr fr gr pr tr vr ch ph th gn'.split(' '));
+const FIN=new Set('bus autobus ours mars fils os as hélas tennis cactus virus bonus sens maïs net sept huit but ouest fax index lynx six dix bis iris oasis atlas campus terminus tous gaz sud nord chut brut'.split(' '));
+const ENT=new Set('dent vent cent lent souvent comment argent parent parents accident content président différent patient serpent talent client agent absent présent récent urgent prudent intelligent évident excellent violent adolescent innocent continent pendant aliment sent ment vient tient devient'.split(' '));
+function units(w){const lw=w.toLowerCase(),o=[];let i=0;while(i<w.length){const two=lw.slice(i,i+2);
+  if(['ch','ph','th','gn'].includes(two)){o.push([w.slice(i,i+2),'C']);i+=2;continue}
+  if(two==='qu'&&i+2<w.length){o.push([w.slice(i,i+2),'C']);i+=2;continue}
+  if(two==='gu'&&i+2<w.length&&'eiyéèê'.includes(lw[i+2])){o.push([w.slice(i,i+2),'C']);i+=2;continue}
+  const c=w[i];if(isV(c)){if('yY'.includes(c)&&i>0&&i<w.length-1&&isV(w[i-1])&&isV(w[i+1]))o.push([c,'C']);else o.push([c,'V'])}else o.push([c,'C']);i++}return o}
+function split(w){const g=[];for(const [t,k] of units(w)){if(g.length&&g[g.length-1][1]==='V'&&k==='V')g[g.length-1][0]+=t;else g.push([t,k])}
+  const nu=[];g.forEach((x,i)=>{if(x[1]==='V')nu.push(i)});if(nu.length<=1)return[w];const s=[];let st=0;
+  for(let j=0;j<nu.length-1;j++){const a=nu[j],b=nu[j+1],cons=g.slice(a+1,b),n=cons.length;let cut;
+    if(n<=1)cut=a+1;else{const p=(cons[n-2][0]+cons[n-1][0]).toLowerCase();cut=(cons[n-2][0].length===1&&cons[n-1][0].length===1&&INSEP.has(p))?b-2:b-1}
+    s.push(g.slice(st,cut).map(x=>x[0]).join(''));st=cut}s.push(g.slice(st).map(x=>x[0]).join(''));return s}
+function syll(word){let pre='';const m=word.match(/^([A-Za-zÀ-ÿ]{1,2}['’])(.+)$/);
+  if(m&&['l','d','j','m','t','s','n','c','qu'].includes(m[1].slice(0,-1).toLowerCase())){pre=m[1];word=m[2]}
+  const lw=word.toLowerCase();let mute='',core=word;
+  if(lw==='est'||lw==='et'){core=word[0];mute=word.slice(1)}
+  else if(lw.endsWith('ent')&&lw.length>4&&!lw.endsWith('ment')&&!ENT.has(lw)&&!isV(lw[lw.length-4])){core=word.slice(0,-2);mute=word.slice(-2)}
+  if(!mute&&!FIN.has(lw)&&lw.length>1){let k=core.length;while(k>1&&'stxdz'.includes(core[k-1].toLowerCase()))k--;
+    if(k<core.length){mute=core.slice(k)+mute;core=core.slice(0,k)}
+    if(core.length>2&&core.at(-1).toLowerCase()==='e'&&isV(core.at(-2))&&core.at(-2).toLowerCase()!=='e'&&!/[qg]ue$/i.test(core)){mute=core.slice(-1)+mute;core=core.slice(0,-1)}}
+  const out=(core?split(core):[]).map((s,i)=>[s,'c'+(i%2)]);if(pre){if(out.length)out[0][0]=pre+out[0][0];else out.push([pre,'c0'])}if(mute)out.push([mute,'cm']);return out}
+const WRE=/([A-Za-zÀ-ÿœŒæÆ]+(?:['’][A-Za-zÀ-ÿœŒ]+)?)/;
+function lcText(t){return t.split(WRE).map((p,i)=>i%2?syll(p).map(([s,c])=>`<span class="${c}">${esc(s)}</span>`).join(''):esc(p)).join('');}
+function lcDom(el){if(!el||!ST.lc)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('svg,input,textarea,.nolc,.word,.c0,.c1,.cm,.fr')?NodeFilter.FILTER_REJECT:(/[A-Za-zÀ-ÿ]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT)});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{const s=document.createElement('span');s.innerHTML=lcText(n.nodeValue);n.replaceWith(...s.childNodes);});}
+
+/* ---------- lecture à voix haute de la consigne ---------- */
+function say(html){try{const t=document.createElement('div');t.innerHTML=html;const u=new SpeechSynthesisUtterance(t.textContent.replace(/_{2,}/g,' … '));u.lang='fr-FR';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+
+/* ---------- état ---------- */
+let ST={lc:false,big:false};      // préférences de cet ordinateur
+let ME=null;                      // {code,tok,key,plan,demo}
+let LOC=null;                     // données locales de l'élève : {att:[],done:{},run:{}}
+const DATA={};                    // contenus chargés par matière
+const pref=()=>LS.set('ulis-eleve-pref',ST);
+async function loadSubj(sid){if(DATA[sid])return DATA[sid];try{const r=await fetch('eleve-'+sid+'.json');DATA[sid]=r.ok?(await r.json()).units:{};}catch(e){DATA[sid]={};}return DATA[sid];}
+const locKey=()=>'ulis-eleve-loc-'+ME.tok.slice(0,16);
+const saveLoc=()=>LS.set(locKey(),LOC);
+
+/* ---------- phrases variées (aides, encouragements) ---------- */
+const P={
+ bravo:['Bravo !','Super !','C\'est juste !','Excellent !','Bien vu !','Parfait !','Très bien !','Oui, c\'est ça !','Génial !','Tu as trouvé !','Bien joué !','Exact !'],
+ again:['Pas tout à fait. Essaie encore une fois.','Presque ! Regarde bien et recommence.','Ce n\'est pas ça. Tu as droit à un deuxième essai.','Hmm, vérifie ta réponse et essaie encore.','Oups ! Prends ton temps et réessaie.','Pas encore. Relis la question, puis essaie de nouveau.','Attention ! Encore un essai.','Ce n\'est pas la bonne réponse. Retente ta chance.'],
+ show:['Voici la bonne réponse :','La réponse attendue était :','Il fallait répondre :','Regarde la correction :','La solution est :','On attendait :'],
+ next:['Ce n\'est pas grave, on apprend en se trompant.','Garde cette réponse en tête pour la suite.','Tu y arriveras la prochaine fois.','Continue, tu progresses.','Lis bien la correction, puis continue.','Pas de souci : on continue ensemble.'],
+ tips:{choix:['Relis la question en entier avant de choisir.','Essaie chaque réponse dans ta tête : laquelle va bien ?','Élimine d\'abord les réponses qui sont sûrement fausses.','Lis la question à voix basse, puis choisis.'],
+  vf:['Relis la phrase lentement : est-elle vraie ?','Cherche le mot important dans la phrase.','Pense à ta leçon : est-ce bien ce qu\'elle dit ?'],
+  ecris:['Vérifie l\'orthographe de chaque mot.','Relis ta réponse lettre par lettre.','Regarde bien la fin du mot.','Pense à la règle de la leçon avant d\'écrire.'],
+  calc:['Refais le calcul doucement, sur une feuille si tu veux.','Vérifie le chiffre des unités.','Pose le calcul ou aide-toi de tes doigts, de ta table.','Relis bien les nombres de la question.'],
+  trous:['Essaie chaque mot dans la phrase : lequel a du sens ?','Relis la phrase en entier avec le mot choisi.','Regarde les mots autour du trou.'],
+  classe:['Pense aux mots-clés de la leçon pour trouver la bonne colonne.','Relis le titre de chaque colonne.','Dis le mot dans une phrase : à quelle colonne va-t-il ?'],
+  relie:['Lis les deux morceaux ensemble : ont-ils du sens ?','Commence par les paires dont tu es sûr.','Relis les deux colonnes avant de relier.'],
+  souligne:['Relis la phrase et cherche le mot demandé.','Aide-toi de l\'astuce de la leçon.','Regarde chaque mot l\'un après l\'autre.']}
+};
+let PK=Math.floor(Math.random()*50);const phr=k=>pick(P[k],PK++);
+const tip=t=>{const a=P.tips[t]||P.tips[{cells:'calc',pose:'calc'}[t]]||P.tips.choix;return pick(a,PK++);};
+
+/* ---------- vérification des réponses tapées ---------- */
+function nrm(s){return String(s==null?'':s).normalize('NFC').replace(/[’`]/g,"'").replace(/[\u00A0\u202F\u2009]/g,' ').replace(/\s+/g,' ').trim().replace(/^["«»\s]+|["«»\s]+$/g,'').replace(/[.!]+$/,'').trim().toLowerCase()
+  .replace(/(\d) (?=\d{3}\b)/g,'$1').replace(/(\d)\.(\d)/g,'$1,$2').replace(/\s*([×÷+−\-=<>])\s*/g,'$1').replace(/^-/,'−');}
+function variants(a){/* réponses acceptées et genre de vérification */
+  const s=String(a);let m;
+  if(/exemple|réponse libre|personnel/i.test(s))return {open:true,model:s};
+  if((m=s.match(/^(.*?)\s*\(ou (.*)\)$/))){const alt=/autre|même famille/i.test(m[2]);return {acc:[m[1]].concat(alt?[]:[m[2]]),open:alt,model:s};}
+  if((m=s.match(/→\s*([\d\s ,]+)/)))return {acc:[m[1].trim()],num:true,model:s,loose:true};
+  if((m=s.match(/^(\d+)\s*°\s*\(.*près/)))return {tol:[+m[1],2],model:s};
+  if(/vérifier|calque|perpendiculaire|rapporteur/i.test(s))return {paper:true,model:s};
+  const acc=[s];if((m=s.match(/^([\d\s ,\/]+)\s*([^\d\s].*)$/))&&!/[;]/.test(s))acc.push(m[1].trim());
+  s.split(/\s+ou\s+/).length>1&&!/[;]/.test(s)&&acc.push(...s.split(/\s+ou\s+/));
+  return {acc,model:s};}
+function checkTyped(ans,given){const V=variants(ans);if(V.paper)return 'paper';const g=nrm(given);if(!g)return false;
+  if(V.tol){const n=parseFloat(g.replace(',','.'));return !isNaN(n)&&Math.abs(n-V.tol[0])<=V.tol[1];}
+  if(V.acc&&V.acc.some(x=>nrm(x)===g||(V.loose&&g.replace(/[^\d,]/g,' ').split(' ').includes(nrm(x)))))return true;
+  if(V.open)return 'open';return false;}
+
+/* ---------- connexion ---------- */
+const DEMO_CODE='ESSAI';
+function showLogin(msg){$('#top').hidden=true;stopTimer(true);
+  const saved=LS.get('ulis-eleve-code',null);
+  $('#app').innerHTML=`<div class="card login"><h2 style="margin-top:0">Bonjour !</h2><p class="lead">Tape le <b>code</b> que ton professeur t'a donné.</p>
+  <input class="inp code" id="lcode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ex. LUNE-TIGRE-4827" value="${esc(saved||'')}" aria-label="Mon code">
+  <label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="lkeep" ${saved?'checked':''} style="width:24px;height:24px"> Se souvenir de mon code sur cet ordinateur</label>
+  <div class="acts"><button class="btn pri big" id="lgo">Entrer</button></div><p id="lmsg" class="fb ${msg?'ko':''}" ${msg?'':'hidden'}>${esc(msg||'')}</p>
+  <p class="netmsg" style="margin-top:18px">Pas de code ? Ton professeur le crée dans son logiciel. Pour découvrir : tape <b>${DEMO_CODE}</b> (rien n'est envoyé).<br>Ce que tu fais ici est chiffré avec ton code et part seulement chez ton professeur.</p></div>`;
+  $('#lcode').focus();}
+async function login(code,keep){const c=normCode(code),m=$('#lmsg');
+  if(!c){m.hidden=false;m.className='fb ko';m.textContent='Écris ton code.';return;}
+  m.hidden=false;m.className='fb info';m.innerHTML='<span class="wait"></span> Je cherche ton travail…';
+  try{
+    if(c===DEMO_CODE){ME={code:c,tok:'demo0000000000000000',key:'',demo:true,plan:await demoPlan()};}
+    else{await cfg();if(!SCFG.projectId)throw new Error('cfg');const {tok,key}=await webIds(c);const d=await getDoc('eleves',tok);
+      if(!d){m.className='fb ko';m.textContent='Je ne trouve pas ce code. Vérifie chaque lettre, ou demande à ton professeur.';return;}
+      let plan;try{plan=await unseal(d,key);}catch(e){m.className='fb ko';m.textContent='Ce code ne marche pas. Demande à ton professeur.';return;}
+      ME={code:c,tok,key,plan};}
+    if(keep)LS.set('ulis-eleve-code',code.trim().toUpperCase());else LS.del('ulis-eleve-code');
+    LOC=LS.get(locKey(),null)||{att:[],done:{},run:{}};
+    if(ME.plan.ack){LOC.att=LOC.att.filter(a=>a.t>ME.plan.ack);LOC.doneT=LOC.doneT||{};Object.keys(LOC.done).forEach(k=>{if(LOC.doneT[k]&&LOC.doneT[k]<=ME.plan.ack){delete LOC.done[k];delete LOC.doneT[k];}});}saveLoc();
+    $('#top').hidden=false;$('#hello').textContent='Bonjour '+(ME.plan.prenom||'')+' !';home();pushSoon(500);
+  }catch(e){m.className='fb ko';m.textContent=navigator.onLine===false?'Pas d\'internet : vérifie la connexion de l\'ordinateur.':'Le site ne répond pas pour le moment. Réessaie dans un instant.';}}
+document.addEventListener('click',ev=>{if(ev.target.id==='lgo')login($('#lcode').value,$('#lkeep').checked);});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='lcode')login($('#lcode').value,$('#lkeep').checked);});
+
+/* ---------- envoi des résultats au professeur ---------- */
+let pushT=null,pushing=false;
+function pushSoon(ms=1500){clearTimeout(pushT);pushT=setTimeout(push,ms);}
+async function push(){if(!ME||ME.demo||pushing)return;const pend=LOC.att.filter(a=>!ME.plan.ack||a.t>ME.plan.ack);if(!pend.length&&!LOC.remote){netInfo('');return;}
+  pushing=true;try{await putRetour(ME.tok,await seal({v:1,att:pend},ME.key));LOC.sent=Date.now();LOC.remote=pend.length>0;saveLoc();if(pend.length)netInfo('✓ Envoyé à ton professeur');}
+  catch(e){netInfo('Pas encore envoyé (internet) : nouvel essai dans une minute.');pushT=setTimeout(push,60000);}pushing=false;}
+function netInfo(t){const e=$('#netinfo');if(e)e.textContent=t;}
+function record(a){a.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);a.t=Date.now();LOC.att.push(a);saveLoc();pushSoon();}
+async function refreshPlan(){if(!ME||ME.demo)return;try{const d=await getDoc('eleves',ME.tok);if(!d)return;const plan=await unseal(d,ME.key);if(JSON.stringify(plan)===JSON.stringify(ME.plan))return;ME.plan=plan;
+  if(plan.ack){LOC.att=LOC.att.filter(a=>a.t>plan.ack);Object.keys(LOC.done).forEach(k=>{if((LOC.doneT||{})[k]&&LOC.doneT[k]<=plan.ack){delete LOC.done[k];delete LOC.doneT[k];}});saveLoc();}
+  push();if(!RUN){const sj=$('#app h2[data-sid]');sj?subject(sj.dataset.sid):home();}}catch(e){}}
+setInterval(()=>{if(ME&&!ME.demo){refreshPlan();push();}},300000);
+window.addEventListener('online',()=>pushSoon(500));
+
+/* ---------- plan : progression de chaque matière ---------- */
+const S=sid=>ME.plan.subj[sid];
+function localState(sid,it){/* état d'un élément de progression, résultats faits ici compris */
+  let st=it.st||'';const d=LOC.done;const k=sid+'|'+it.id;
+  if(d[k+'|ok'])return 'ok';
+  if(st!=='ok'&&st!=='eval'&&(d[k+'|A']||d[k+'|B']))st='cours';
+  if(d[k+'|C']==='ko'||d[k+'|C']==='relire')st=st==='ok'?st:'cours';
+  return st;}
+function nextOf(sid){/* prochaine étape : celle du professeur, avancée par les résultats faits ici */
+  const s=S(sid);if(!s)return null;let nx=s.next&&s.next[0]?{...s.next[0]}:null;
+  if(nx&&nx.it){const k=sid+'|'+nx.it,d=LOC.done;
+    if(d[k+'|ok']){/* notion réussie ici : on passe à la suivante de la progression */
+      const i=s.items.findIndex(x=>x.id===nx.it);const nxt=s.items.slice(i+1).find(x=>!['ok','eval','passe'].includes(localState(sid,x)));
+      if(!nxt)return null;return {it:nxt.id,slot:'A',label:'Leçon, exercices et test A',x:nxt.x,n:nxt.n,t:nxt.t,local:1};}
+    const ord=['A','B','C'];const done=ord.filter(z=>d[k+'|'+z]);if(done.length){const last=done[done.length-1];
+      if(d[k+'|'+last]==='relire')return {...nx,wait:1};
+      const i=ord.indexOf(last);if(i===2)return {...nx,wait:2};if(ord.indexOf(nx.slot)<=i)nx={...nx,slot:ord[i+1],label:i===0?'Entraînement 1 et test B':'Entraînement 2 et test C'};}}
+  return nx;}
+
+/* ---------- écran d'accueil ---------- */
+function home(){speechSynthesis&&speechSynthesis.cancel();window.scrollTo(0,0);
+  const subs=ORDER.filter(s=>ME.plan.subj[s]);
+  $('#app').innerHTML=`${ME.demo?'<p class="fb info">Mode essai : tu peux tout essayer, rien n\'est envoyé.</p>':''}
+  <h2 style="margin:4px 0 2px">Que veux-tu travailler ?</h2><p class="lead">Choisis une matière. Ton professeur voit ce que tu fais ici.</p>
+  <div class="tiles">${subs.map(sid=>{const s=S(sid),n=s.items.length,ok=s.items.filter(x=>['ok','eval'].includes(localState(sid,x))).length,nx=nextOf(sid);
+    return `<button class="tile" data-subj="${sid}" style="--c:${SUBJ[sid].c}"><h2><i></i>${esc(SUBJ[sid].n)}</h2>
+    <div class="bar" aria-label="${ok} acquises sur ${n}"><b style="width:${n?Math.round(100*ok/n):0}%"></b></div><span class="nx">${ok} / ${n} acquis</span>
+    <span class="nx">${nx?'Maintenant : <b>'+esc(nx.t||'')+'</b>':'Tout est fait pour le moment !'}</span></button>`;}).join('')}</div>
+  <div class="card" style="margin-top:18px"><b>⏱ Minuteur</b> : choisis ton temps de travail, il te dira quand changer d'activité. Il sert aussi à t'entraîner à lire pendant <b>1 minute</b> (fluence).
+  <div class="acts"><button class="btn" data-tt="open">Ouvrir le minuteur</button><button class="btn" data-tt="flu">Fluence : 1 minute de lecture</button></div></div>
+  <p class="netmsg" id="netinfo"></p>`;lcDom($('#app'));}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-subj]');if(b)subject(b.dataset.subj);});
+$('#bhome').onclick=()=>{if(RUN&&!RUN.finished&&!confirm('Tu veux quitter cette activité ? Tu pourras la reprendre plus tard.'))return;RUN=null;home();};
+$('#bout').onclick=()=>{if(RUN&&!RUN.finished&&!confirm('Quitter ? Ton travail est gardé.'))return;RUN=null;ME=null;showLogin();};
+$('#blc').onclick=()=>{ST.lc=!ST.lc;pref();$('#blc').setAttribute('aria-pressed',ST.lc);RUN?render():ME&&home();};
+$('#bbig').onclick=()=>{ST.big=!ST.big;pref();$('#bbig').setAttribute('aria-pressed',ST.big);document.body.classList.toggle('big',ST.big);};
+
+/* ---------- page d'une matière ---------- */
+const STL={ok:['✓','Acquis'],eval:['✓','Acquis'],cours:['…','En cours'],passe:['↺','À reprendre plus tard'],'':['','À venir']};
+async function subject(sid){window.scrollTo(0,0);const s=S(sid);const D=await loadSubj(sid);const nx=nextOf(sid);
+  const isWeb=it=>!!(it&&D[it]);
+  let card='';
+  if(!nx)card=`<div class="stepcard" style="--c:${SUBJ[sid].c}"><h2>Bravo, tout est fait pour le moment !</h2><p>Ton professeur va te proposer la suite.</p></div>`;
+  else if(nx.wait)card=`<div class="stepcard"><h2>${esc(nx.t||'')}</h2><p>${nx.wait===1?'Ton professeur va relire tes réponses du test. Il te dira la suite.':'Tu as fait les trois tests. Ton professeur va te proposer la suite.'}</p></div>`;
+  else if(nx.it&&isWeb(nx.it))card=`<div class="stepcard" style="--c:${SUBJ[sid].c}"><span class="tag web">sur l'ordinateur</span><h2>${esc(nx.t||'')}</h2><p>${esc(nx.label||'')}</p>${LOC.run[runKey(sid,nx.it,nx.slot)]?'<p class="lead">Tu as déjà commencé : tu reprends là où tu t\'étais arrêté.</p>':''}<div class="acts"><button class="btn pri big" data-start="${sid}|${nx.it}|${nx.slot}">${LOC.run[runKey(sid,nx.it,nx.slot)]?'Continuer':'Commencer'}</button></div></div>`;
+  else card=`<div class="stepcard" style="--c:${SUBJ[sid].c}"><span class="tag pap">sur papier</span><h2>${esc(nx.t||'')}</h2><div class="paper">${PAPERSVG}<div><b>Ce travail se fait sur la fiche papier.</b><br>${esc(nx.label||'')}${nx.pp?'<br><small>'+esc(nx.pp)+'</small>':''}<br>Demande la fiche à ton professeur.</div></div></div>`;
+  const items=s.items.map(it=>{const st=localState(sid,it),L=STL[st]||STL[''],cur=nx&&(nx.it?nx.it===it.id:nx.n===it.n&&!it.x);
+    const rev=isWeb(it.id)&&['ok','eval'].includes(st);
+    return `<li class="${cur?'cur':''}"><span class="st ${st==='eval'?'ok':st}" aria-hidden="true">${L[0]}</span><span class="t"><b>${esc(it.t)}</b><small>${L[1]}${cur?' · <b>maintenant</b>':''}${isWeb(it.id)?'<span class="tag web">ordinateur</span>':'<span class="tag pap">papier</span>'}</small></span>${rev?`<button class="btn" data-rev="${sid}|${it.id}">Réviser</button>`:''}</li>`;}).join('');
+  $('#app').innerHTML=`<h2 data-sid="${sid}" style="margin:4px 0 12px;color:${SUBJ[sid].c}">${esc(SUBJ[sid].n)}</h2>${card}
+  <div class="card"><h3 style="margin-top:0">Ma progression</h3><p class="lead">✓ ce que j'ai acquis · … ce que je travaille · ce qui vient ensuite.</p><ul class="plist">${items||'<li>Ton professeur n\'a pas encore préparé ta progression.</li>'}</ul></div><p class="netmsg" id="netinfo"></p>`;
+  lcDom($('#app'));const c=$('.plist li.cur');if(c&&nx)c.scrollIntoView({block:'nearest'});}
+const PAPERSVG='<svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><path d="M4 2h26l10 10v38H4z" fill="#fff" stroke="#1D1D1B" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 2v10h10" fill="none" stroke="#1D1D1B" stroke-width="2.4"/><path d="M10 22h24M10 30h24M10 38h16" stroke="#7a68c9" stroke-width="2.4" stroke-linecap="round"/></svg>';
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-start]');if(b){const [sid,it,slot]=b.dataset.start.split('|');start(sid,it,slot,false);}
+  const r=ev.target.closest('[data-rev]');if(r){const [sid,it]=r.dataset.rev.split('|');start(sid,it,'R',true);}});
+
+/* ---------- construction d'une activité ---------- */
+const runKey=(sid,it,slot)=>sid+'|'+it+'|'+slot;
+let RUN=null;
+function part(kd,p){const c=kd.cut[p];return c?kd.it.slice(c[0],c[1]):[];}
+function blocksFor(U,slot,rev){const B=[],K=U.kinds;
+  const ex=(p,lab)=>K.forEach((kd,i)=>{const its=part(kd,p);if(its.length)B.push({k:i,p,items:its,mode:'ex',lab});});
+  const test=(p,lab)=>{const parts=[];K.forEach((kd,i)=>{const its=part(kd,p);if(its.length)parts.push({k:i,p,items:its,mode:'test',lab});});
+    parts.forEach(x=>B.push(x));};
+  if(rev){B.push({lecon:1});ex('ex','Je révise');return B;}
+  if(slot==='A'){B.push({lecon:1});ex('ex','Exercices');if(U.prod)B.push({prod:1});B.push({testintro:'A'});test('A','Test A');}
+  if(slot==='B'){B.push({lecon:1,rappel:1});ex('E1','Entraînement 1');B.push({testintro:'B'});test('B','Test B');}
+  if(slot==='C'){B.push({lecon:1,rappel:1});ex('E2','Entraînement 2');B.push({testintro:'C'});test('C','Test C');}
+  B.push({result:1});return B;}
+async function start(sid,id,slot,rev){const D=await loadSubj(sid),U=D[id];if(!U){subject(sid);return;}
+  const it=S(sid).items.find(x=>x.id===id)||{t:U.titre};
+  const rk=runKey(sid,id,slot),saved=!rev&&LOC.run[rk];
+  RUN={sid,id,slot,rev,U,t:it.t||U.titre.replace(/<[^>]+>/g,''),B:blocksFor(U,slot,rev),bi:0,ii:0,tries:0,ans:{},score:{},seed:saved?saved.seed:(Date.now()%100000)};
+  if(saved){RUN.bi=saved.bi;RUN.ans=saved.ans||{};}
+  render();}
+function saveRun(){if(!RUN||RUN.rev||RUN.finished)return;LOC.run[runKey(RUN.sid,RUN.id,RUN.slot)]={bi:RUN.bi,ans:RUN.ans,seed:RUN.seed};saveLoc();}
+const curB=()=>RUN.B[RUN.bi];
+function nextBlock(){RUN.bi++;RUN.ii=0;RUN.tries=0;saveRun();render();window.scrollTo(0,0);}
+
+/* ---------- affichage ---------- */
+function head(title){const s=SUBJ[RUN.sid];const tot=RUN.B.length-1;
+  return `<div style="--c:${s.c}"><p class="lead" style="margin:0 0 6px"><b style="color:${s.c}">${esc(s.n)}</b> · ${esc(RUN.t)} ${RUN.rev?'· révision':''}</p>
+  <div class="bar" style="margin:0 0 14px;height:10px"><b style="width:${Math.round(100*RUN.bi/tot)}%"></b></div>${title||''}</div>`;}
+function render(){const b=curB();const s=SUBJ[RUN.sid];document.documentElement.style.setProperty('--c',s.c);
+  if(b.lecon)return renderLecon(b);if(b.prod)return renderProd();if(b.testintro)return renderTestIntro(b);if(b.result)return renderResult();
+  const kd=RUN.U.kinds[b.k];if(kd.t==='relie')return renderRelie(b,kd);return renderItem(b,kd);}
+function renderLecon(b){const U=RUN.U;
+  $('#app').innerHTML=head()+`<div class="card lecon" style="--c:${SUBJ[RUN.sid].c}"><h2 style="margin-top:0">${b.rappel?'Rappel de la leçon':'La leçon'} · ${U.titre}</h2>
+  ${b.rappel?'<p class="lead">Relis bien la leçon avant de t\'entraîner.</p>':''}${U.lecon}
+  <div class="acts"><button class="btn" id="saylec">🔊 Écouter</button><button class="btn pri big" id="golec">J'ai lu la leçon →</button></div></div>`;
+  lcDom($('.lecon'));$('#golec').onclick=nextBlock;$('#saylec').onclick=()=>say(U.lecon);}
+function renderTestIntro(b){$('#app').innerHTML=head()+`<div class="card"><h2 style="margin-top:0">Test ${b.testintro}</h2>
+  <p>Maintenant, tu travailles <b>seul</b>, sans la leçon.</p><p>Pendant le test, <b>tu as un seul essai</b> pour chaque question : prends ton temps et relis avant de valider.</p><p>Tu verras ton score et la correction à la fin.</p>
+  <div class="acts"><button class="btn pri big" id="gotest">Je commence le test</button></div></div>`;lcDom($('#app'));$('#gotest').onclick=nextBlock;}
+function renderProd(){const U=RUN.U,v=(RUN.ans.prod||'');
+  $('#app').innerHTML=head()+`<div class="card"><div class="exh"><span class="num">✎</span><h2>${U.prod}</h2><button class="say" title="Écouter" data-say>🔊</button></div>
+  <p class="lead">Écris ta réponse. Ton professeur la lira.</p><textarea class="inp" id="prodt" aria-label="Ma réponse">${esc(v)}</textarea>
+  <div class="acts"><button class="btn pri big" id="prodok">Envoyer à mon professeur et continuer</button><button class="btn" id="prodskip">Je le ferai sur papier</button></div></div>`;
+  lcDom($('.exh'));$('[data-say]').onclick=()=>say(U.prod);
+  $('#prodok').onclick=()=>{const t=$('#prodt').value.trim();if(!t){$('#prodt').focus();return;}RUN.ans.prod=t;
+    if(!RUN.rev)record({k:'prod',sid:RUN.sid,it:RUN.id,ti:RUN.t,q:U.prod.replace(/<[^>]+>/g,''),txt:t});nextBlock();};
+  $('#prodskip').onclick=nextBlock;}
+function dotsHtml(b){return `<div class="dots" aria-hidden="true">${b.items.map((_,i)=>{const r=RUN.ans[ak(i)];return `<i class="${i===RUN.ii?'cur':''} ${r?(b.mode==='test'?'done':r.ok===true?'ok':'ko'):''}"></i>`;}).join('')}</div>`;}
+const ak=i=>RUN.bi+':'+i;
+function blockTitle(b,kd){const c=b.mode==='test'&&kd.ct?kd.ct:kd.c;
+  const n=RUN.B.slice(0,RUN.bi+1).filter(x=>x.items&&x.lab===b.lab).length;
+  return `<p class="lead" style="margin:0 0 4px">${esc(b.lab)} · exercice ${n}</p><div class="exh"><span class="num">${n}</span><h2>${c}</h2><button class="say" title="Écouter la consigne" data-say>🔊</button></div>
+  ${kd.aide&&b.mode!=='test'?`<p class="fb info" style="margin:0 0 10px">💡 ${kd.aide}</p>`:''}${kd.figs&&kd.figs[b.p]?`<div class="fig">${kd.figs[b.p]}</div>`:''}`;}
+
+/* une question à la fois */
+function renderItem(b,kd){const it=b.items[RUN.ii];const done=RUN.ans[ak(RUN.ii)];
+  let body='';const t=kd.t;
+  if(t==='choix'||t==='vf'||(t==='cells'&&it.o)||t==='classe'){
+    const opts=t==='vf'?['vrai','faux']:t==='classe'?kd.cols:(it.o||kd.o||[]);
+    body=`<div class="q">${it.q}</div><div class="opts" role="group">${opts.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}</div>`;}
+  else if(t==='trous'){const bank=shuffle([...new Set(b.items.map(x=>x.a))],RUN.seed+RUN.bi);
+    body=`<div class="bank" aria-label="Les mots">${bank.map(w=>`<button class="opt" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><div class="q">${it.q}</div>`;}
+  else if(t==='souligne'){const toks=souTok(it.w);
+    body=`<div class="q nolc">${toks.map((x,i)=>x.w?`<span class="word" role="button" tabindex="0" data-wi="${i}">${esc(x.s)}</span>`:esc(x.s)).join('')}</div><div class="acts"><button class="btn pri" id="vok">Valider</button></div>`;}
+  else{/* réponse à taper */
+    const parts=String(it.a).split(' ; ');let q=it.q,k=0;
+    if(q.includes('<span class="blank"></span>')&&q.split('<span class="blank"></span>').length-1===parts.length)q=q.replace(/<span class="blank"><\/span>/g,()=>`<input class="inp" data-in="${k++}" autocomplete="off" spellcheck="false" aria-label="Réponse ${k}">`);
+    body=`<div class="q">${q}</div>${k?'':parts.map((_,i)=>`<p><input class="inp w" data-in="${i}" autocomplete="off" spellcheck="false" aria-label="Ma réponse ${parts.length>1?i+1:''}"></p>`).join('')}
+    <div class="acts"><button class="btn pri" id="vok">Valider</button></div>`;}
+  $('#app').innerHTML=head()+`<div class="card" style="--c:${SUBJ[RUN.sid].c}">${blockTitle(b,kd)}${dotsHtml(b)}<p class="lead" style="margin:0">Question ${RUN.ii+1} sur ${b.items.length}</p>${body}<div id="fb"></div></div><p class="netmsg" id="netinfo"></p>`;
+  lcDom($('.card'));$('[data-say]').onclick=()=>say(kd.c+' '+(it.q||''));
+  const first=$('[data-in]');if(first)first.focus();
+  $$('[data-o]').forEach(x=>x.onclick=()=>answer(b,kd,it,+x.dataset.o,x));
+  $$('[data-w]').forEach(x=>x.onclick=()=>answer(b,kd,it,x.dataset.w,x));
+  $$('[data-wi]').forEach(x=>{const tg=()=>x.classList.toggle('sel');x.onclick=tg;x.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tg();}};});
+  const v=$('#vok');if(v)v.onclick=()=>answer(b,kd,it,null,null);
+  $$('[data-in]').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const n=$(`[data-in="${+x.dataset.in+1}"]`);if(n)n.focus();else answer(b,kd,it,null,null);}});
+  if(done)showDone(b,kd,it,done);}
+function souTok(w){const out=[];String(w).split(/(\[[^\]]+\]|\s+|[.,;:!?«»"()])/).filter(x=>x!=='').forEach(p=>{if(/^\[.+\]$/.test(p))out.push({s:p.slice(1,-1),w:1,t:1});else if(/^[A-Za-zÀ-ÿœŒ'’\-]+$/.test(p))out.push({s:p,w:1});else out.push({s:p});});return out;}
+function goodText(kd,it){const t=kd.t;if(t==='choix'||(t==='cells'&&it.o))return (it.o||kd.o)[it.a];if(t==='vf')return ['vrai','faux'][it.a];if(t==='classe')return kd.cols[it.a];if(t==='souligne')return souTok(it.w).filter(x=>x.t).map(x=>esc(x.s)).join(', ');
+  if(t==='trous')return esc(it.a);return esc(variants(it.a).model);}
+function evalItem(kd,it,val){const t=kd.t;
+  if(t==='choix'||t==='vf'||t==='classe'||(t==='cells'&&it.o))return {ok:val===it.a,val};
+  if(t==='trous')return {ok:nrm(val)===nrm(it.a),val};
+  if(t==='souligne'){const toks=souTok(it.w);const sel=$$('[data-wi].sel').map(x=>+x.dataset.wi);const good=toks.map((x,i)=>x.t?i:-1).filter(i=>i>=0);
+    if(!sel.length)return null;return {ok:sel.length===good.length&&sel.every(i=>good.includes(i)),val:sel};}
+  const parts=String(it.a).split(' ; ');const vals=$$('[data-in]').map(x=>x.value);if(vals.every(v=>!v.trim()))return null;
+  const r=parts.map((p,i)=>checkTyped(p,vals[i]||''));
+  if(r.includes('paper'))return {ok:true,paper:true,val:vals};
+  return {ok:r.every(x=>x===true),open:r.some(x=>x==='open')&&r.every(x=>x===true||x==='open'),val:vals,parts:r};}
+function answer(b,kd,it,val,el){if(RUN.ans[ak(RUN.ii)])return;
+  const r=evalItem(kd,it,val);if(!r){const f=$('#fb');f.innerHTML='<p class="fb info">Réponds d\'abord à la question.</p>';return;}
+  if(b.mode==='test'){RUN.ans[ak(RUN.ii)]={ok:r.ok?true:(r.open?'open':false),val:r.val};saveRun();
+    if(el)el.classList.add('sel');$$('[data-in]').forEach(x=>x.disabled=true);setTimeout(advance,350);return;}
+  /* exercice : deux essais */
+  if(r.ok||r.open||RUN.tries>=1){RUN.ans[ak(RUN.ii)]={ok:r.ok?true:(r.open?'open':false),val:r.val,tries:RUN.tries+1};saveRun();showDone(b,kd,it,RUN.ans[ak(RUN.ii)],el);return;}
+  RUN.tries++;if(el){el.classList.add('ko');el.disabled=true;}
+  $$('[data-in]').forEach((x,i)=>{if(r.parts&&r.parts[i]!==true)x.classList.add('ko');});
+  if(kd.t==='souligne')$$('[data-wi].sel').forEach(x=>x.classList.remove('sel'));
+  const help=lessonHelp();
+  $('#fb').innerHTML=`<div class="fb ko" role="status"><b>${phr('again')}</b><div class="hint">💡 ${tip(kd.t)}</div>${help?`<div class="hint">📘 ${help}</div>`:''}</div>`;lcDom($('#fb'));
+  const f=$('[data-in].ko')||$('[data-in]');if(f){f.focus();f.select&&f.select();}}
+let HELPI=0;
+function lessonHelp(){/* une phrase différente de la leçon à chaque fois */
+  const d=document.createElement('div');d.innerHTML=RUN.U.lecon;const L=[...d.querySelectorAll('.ret li,.exm li,.ast p,.obs p')].map(x=>x.innerHTML);
+  if(!L.length)return '';return L[(HELPI++)%L.length];}
+function showDone(b,kd,it,r,el){const ok=r.ok===true;
+  if(kd.t==='choix'||kd.t==='vf'||kd.t==='classe'||(kd.t==='cells'&&it.o)){$$('[data-o]').forEach(x=>{x.disabled=true;if(+x.dataset.o===it.a)x.classList.add('ok');else if(+x.dataset.o===r.val)x.classList.add('ko');});}
+  if(kd.t==='trous')$$('[data-w]').forEach(x=>{x.disabled=true;if(nrm(x.dataset.w)===nrm(it.a))x.classList.add('ok');else if(x.dataset.w===r.val)x.classList.add('ko');});
+  if(kd.t==='souligne'){const toks=souTok(it.w);$$('[data-wi]').forEach(x=>{const i=+x.dataset.wi,g=!!toks[i].t,s=(r.val||[]).includes(i);x.classList.remove('sel');if(g&&s)x.classList.add('ok');else if(s)x.classList.add('ko');else if(g)x.classList.add('miss');x.onclick=null;});}
+  $$('[data-in]').forEach((x,i)=>{x.disabled=true;if(r.val&&r.val[i]!=null)x.value=r.val[i];x.classList.add(ok?'ok':r.ok==='open'?'sel':'ko');});
+  const msg=ok?`<div class="fb ok" role="status"><b>${phr('bravo')}</b>${r.tries>1?' Tu as bien corrigé ton erreur.':''}</div>`
+    :r.ok==='open'?`<div class="fb info" role="status"><b>Compare avec ce modèle :</b> ${goodText(kd,it)}<div class="hint">Si ta réponse veut dire la même chose, elle est juste. Ton professeur pourra la vérifier.</div></div>`
+    :`<div class="fb ko" role="status"><b>${phr('show')}</b> ${goodText(kd,it)}<div class="hint">${phr('next')}</div></div>`;
+  $('#fb').innerHTML=msg+`<div class="acts"><button class="btn pri big" id="gonext">${RUN.ii<b.items.length-1?'Question suivante →':'Continuer →'}</button></div>`;lcDom($('#fb'));
+  $('#gonext').onclick=advance;$('#gonext').focus();}
+function advance(){const b=curB();if(RUN.ii<b.items.length-1){RUN.ii++;RUN.tries=0;render();}else nextBlock();}
+
+/* relier : tout l'exercice sur un écran */
+function renderRelie(b,kd){const L=b.items,R=shuffle(L.map((x,i)=>i),RUN.seed+RUN.bi*7);const st=RUN.ans[RUN.bi+':relie']||{pairs:{},tries:{},sel:null};RUN.ans[RUN.bi+':relie']=st;
+  const done=Object.keys(st.pairs).length===L.length;
+  $('#app').innerHTML=head()+`<div class="card">${blockTitle(b,kd)}<p class="lead">Clique sur une étiquette à gauche, puis sur celle qui va avec à droite.</p>
+  <div class="relie"><div>${L.map((x,i)=>{const p=st.pairs[i];return `<p><button class="opt ${p!=null?(p.ok?'ok done':b.mode==='test'?'sel done':'ko done'):''} ${st.sel===i?'sel':''}" data-l="${i}" ${p!=null?'disabled':''}>${x.q}${p!=null?' → '+L[p.r].r:''}</button></p>`;}).join('')}</div>
+  <div>${R.map(j=>{const used=Object.values(st.pairs).some(p=>p.r===j);return `<p><button class="opt ${used?'done':''}" data-r="${j}" ${used?'disabled':''}>${L[j].r}</button></p>`;}).join('')}</div></div>
+  <div id="fb"></div>${done?`<div class="acts"><button class="btn pri big" id="gonext">Continuer →</button></div>`:''}</div>`;
+  lcDom($('.card'));$('[data-say]').onclick=()=>say(kd.c);
+  $$('[data-l]').forEach(x=>x.onclick=()=>{st.sel=+x.dataset.l;renderRelie(b,kd);});
+  $$('[data-r]').forEach(x=>x.onclick=()=>{if(st.sel==null){$('#fb').innerHTML='<p class="fb info">Clique d\'abord sur une étiquette à gauche.</p>';return;}
+    const i=st.sel,j=+x.dataset.r,ok=i===j;
+    if(b.mode==='test'||ok||(st.tries[i]||0)>=1){st.pairs[i]={r:j,ok};st.sel=null;saveRun();renderRelie(b,kd);
+      if(b.mode!=='test')$('#fb').innerHTML=ok?`<p class="fb ok"><b>${phr('bravo')}</b></p>`:`<p class="fb ko"><b>${phr('show')}</b> ${L[i].q} → ${L[i].r}</p>`;
+      if(b.mode!=='test'&&!ok){st.pairs[i]={r:i,ok:false};renderRelie(b,kd);$('#fb').innerHTML=`<p class="fb ko"><b>${phr('show')}</b> ${L[i].q} → ${L[i].r}. ${phr('next')}</p>`;}
+      lcDom($('#fb'));return;}
+    st.tries[i]=(st.tries[i]||0)+1;x.classList.add('ko');$('#fb').innerHTML=`<div class="fb ko"><b>${phr('again')}</b><div class="hint">💡 ${tip('relie')}</div></div>`;lcDom($('#fb'));});
+  const g=$('#gonext');if(g){g.onclick=()=>{L.forEach((_,i)=>{RUN.ans[ak(i)]={ok:!!(st.pairs[i]&&st.pairs[i].ok)};});nextBlock();};g.focus();}}
+
+/* ---------- fin : score du test, envoi ---------- */
+function renderResult(){const tb=RUN.B.filter(b=>b.mode==='test');let n=0,ok=0,open=0,paper=0;const cor=[];
+  RUN.B.forEach((b,bi)=>{if(!b.items)return;const kd=RUN.U.kinds[b.k];b.items.forEach((it,i)=>{const r=RUN.ans[bi+':'+i];if(b.mode!=='test')return;
+    if(r&&r.paper){paper++;return;}n++;if(r&&r.ok===true)ok++;else if(r&&r.ok==='open')open++;
+    cor.push(`<li>${r&&r.ok===true?'✅':r&&r.ok==='open'?'🟡':'❌'} ${kd.t==='relie'?it.q+' → '+it.r:(it.q||souTok(it.w).map(x=>esc(x.s)).join(''))} <b>→ ${kd.t==='relie'?'':goodText(kd,it)}</b></li>`);});});
+  const rk=runKey(RUN.sid,RUN.id,RUN.slot);
+  if(RUN.rev||!tb.length){RUN.finished=true;delete LOC.run[rk];saveLoc();
+    const ex=Object.values(RUN.ans).filter(x=>x&&x.ok!==undefined),first=Object.values(RUN.ans).filter(x=>x&&x.ok===true&&(x.tries||1)===1).length;
+    if(!RUN.rev)record({k:'exo',sid:RUN.sid,it:RUN.id,ti:RUN.t,slot:RUN.slot,ok:first,n:ex.length});
+    $('#app').innerHTML=head()+`<div class="card"><h2>${phr('bravo')} Tu as terminé.</h2><p>${first} réponse(s) justes du premier coup sur ${ex.length}.</p><div class="acts"><button class="btn pri big" data-subj="${RUN.sid}">Retour à ${esc(SUBJ[RUN.sid].n)}</button></div></div>`;return;}
+  const seuil=RUN.U.seuil||7,thr=Math.ceil(n*seuil/9),v=ok>=thr?'ok':ok+open>=thr?'relire':'ko';
+  if(!RUN.finished){RUN.finished=true;delete LOC.run[rk];
+    const k=RUN.sid+'|'+RUN.id,now=Date.now();LOC.doneT=LOC.doneT||{};LOC.done[k+'|'+RUN.slot]=v;LOC.doneT[k+'|'+RUN.slot]=now;if(v==='ok'){LOC.done[k+'|ok']=1;LOC.doneT[k+'|ok']=now;}
+    const opens=[];RUN.B.forEach((b,bi)=>{if(b.mode!=='test')return;const kd=RUN.U.kinds[b.k];b.items.forEach((it,i)=>{const r=RUN.ans[bi+':'+i];if(r&&r.ok==='open')opens.push({q:(it.q||'').replace(/<[^>]+>/g,''),a:(r.val||[]).join(' ; '),m:variants(it.a).model});});});
+    record({k:'test',sid:RUN.sid,it:RUN.id,ti:RUN.t,slot:RUN.slot,v,ok,n,open,opens});}
+  const pc=n?Math.round(100*ok/n):0;
+  $('#app').innerHTML=head()+`<div class="card" style="text-align:center"><h2 style="margin-top:0">Test ${RUN.slot} terminé</h2>
+  <div class="score ${v==='ok'?'res-ok':'res-ko'}">${ok} / ${n}</div>
+  <p style="font-size:1.15rem">${v==='ok'?'🎉 <b>Bravo, la notion est acquise !</b>':v==='relire'?'Ton professeur va relire tes réponses (🟡) avant de valider.':RUN.slot==='C'?'Ce n\'est pas encore acquis. Ton professeur va te proposer la suite.':'Ce n\'est pas encore acquis. Tu vas t\'entraîner encore, puis tu repasseras un test.'}</p>
+  ${paper?`<p class="lead">${paper} question(s) se font sur papier.</p>`:''}<p class="lead">Réussi à partir de ${thr} / ${n}.</p></div>
+  <div class="card"><h3 style="margin-top:0">La correction</h3><ul class="corr" style="list-style:none;padding:0">${cor.join('')}</ul>
+  <div class="acts"><button class="btn pri big" data-subj="${RUN.sid}">Retour à ${esc(SUBJ[RUN.sid].n)}</button></div></div><p class="netmsg" id="netinfo">${ME.demo?'Mode essai : rien n\'est envoyé.':'Envoi à ton professeur…'}</p>`;
+  lcDom($('#app'));}
+
+/* ---------- minuteur visuel (façon Time Timer) ---------- */
+let TT={dur:0,left:0,run:false,end:0,flu:false,iv:null};
+function disc(frac,size,col){const r=size/2-6,c=size/2;frac=Math.max(0,Math.min(1,frac));
+  const a=frac*2*Math.PI,x=c+r*Math.sin(a),y=c-r*Math.cos(a),large=frac>.5?1:0;
+  const sector=frac>=.9999?`<circle cx="${c}" cy="${c}" r="${r}" fill="${col}"/>`:frac<=0?'':`<path d="M${c},${c} L${c},${c-r} A${r},${r} 0 ${large} 1 ${x.toFixed(2)},${y.toFixed(2)} Z" fill="${col}" transform="scale(-1,1) translate(${-size},0)"/>`;
+  let ticks='';for(let i=0;i<60;i+=5){const t=i/60*2*Math.PI;ticks+=`<line x1="${c+(r+2)*Math.sin(t)}" y1="${c-(r+2)*Math.cos(t)}" x2="${c+(r-(i%15?4:9))*Math.sin(t)}" y2="${c-(r-(i%15?4:9))*Math.cos(t)}" stroke="#1D1D1B" stroke-width="${i%15?1.5:3}"/>`;}
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="#fff" stroke="#1D1D1B" stroke-width="3"/>${sector}${ticks}<circle cx="${c}" cy="${c}" r="${size/14}" fill="#1D1D1B"/></svg>`;}
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+let AC=null;function beep(n=3){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=i%2?660:880;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+i*.45;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.38);o.start(t);o.stop(t+.4);}}catch(e){}}
+function ttFrac(){return TT.dur?TT.left/TT.dur:0;}
+function tick(){if(!TT.run)return;TT.left=Math.max(0,(TT.end-Date.now())/1000);drawTT();if(TT.left<=0){TT.run=false;clearInterval(TT.iv);beep(TT.flu?2:4);timeUp();}}
+function startTimer(sec,flu){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();}catch(e){}
+  TT={dur:sec,left:sec,run:true,end:Date.now()+sec*1000,flu:!!flu,iv:null};TT.iv=setInterval(tick,250);drawTT();}
+function stopTimer(hide){clearInterval(TT.iv);TT.run=false;TT.dur=0;if(hide)$('#tt').hidden=true;drawTT();}
+function drawTT(){const el=$('#tt');if(!TT.dur){el.hidden=true;return;}el.hidden=false;
+  el.innerHTML=`<button class="mini" id="ttopen" title="Ouvrir le minuteur">${disc(ttFrac(),64,TT.flu?'#1d4fd8':'#E4572E')}<span>${mmss(Math.ceil(TT.left))}${TT.run?'':' ⏸'}</span></button>`;
+  $('#ttopen').onclick=()=>openTimer();const big=$('#ttdisc');if(big){big.innerHTML=disc(ttFrac(),240,TT.flu?'#1d4fd8':'#E4572E');$('#ttleft').textContent=mmss(Math.ceil(TT.left));}}
+function openTimer(){const run=TT.dur>0;
+  ovl(`<h2 style="margin-top:0">⏱ Minuteur</h2><div class="ttbig"><div id="ttdisc">${disc(run?ttFrac():1,240,TT.flu?'#1d4fd8':'#E4572E')}</div><div id="ttleft" class="score">${run?mmss(Math.ceil(TT.left)):'--:--'}</div>
+  ${run?`<div class="acts"><button class="btn" id="ttpause">${TT.run?'Pause':'Reprendre'}</button><button class="btn" id="ttstop">Arrêter</button><button class="btn pri" data-close>Fermer</button></div>`
+  :`<p style="margin:0">Combien de temps veux-tu travailler ?</p><div class="durs">${[5,10,15,20,25,30,45].map(m=>`<button class="btn" data-dur="${m}">${m} min</button>`).join('')}</div>
+   <label>Autre durée : <input class="inp" type="number" min="1" max="120" id="ttmin" style="width:6em"> min</label>
+   <div class="acts"><button class="btn pri big" id="ttgo">Lancer</button><button class="btn" data-close>Fermer</button></div>
+   <hr style="width:100%;border:0;border-top:2px dashed var(--line)"><button class="btn" data-tt="flu">📖 Fluence : lire pendant 1 minute</button>`}</div>`);
+  $$('[data-dur]').forEach(b=>b.onclick=()=>{$$('[data-dur]').forEach(x=>x.classList.remove('pri'));b.classList.add('pri');$('#ttmin').value=b.dataset.dur;});
+  const go=$('#ttgo');if(go)go.onclick=()=>{const m=+$('#ttmin').value;if(!m){$('#ttmin').focus();return;}startTimer(m*60);closeOvl();};
+  const p=$('#ttpause');if(p)p.onclick=()=>{if(TT.run){TT.run=false;clearInterval(TT.iv);}else{TT.run=true;TT.end=Date.now()+TT.left*1000;TT.iv=setInterval(tick,250);}openTimer();drawTT();};
+  const s=$('#ttstop');if(s)s.onclick=()=>{stopTimer(true);closeOvl();};}
+function timeUp(){if(TT.flu)return fluEnd();
+  ovl(`<div style="text-align:center"><div class="ring" style="font-size:4rem">⏰</div><h2>Le temps est fini !</h2><p style="font-size:1.2rem">C'est le moment de <b>changer d'activité</b>.<br>Range ton travail, puis regarde ton plan ou demande à ton professeur.</p><div class="acts" style="justify-content:center"><button class="btn pri big" data-close>D'accord</button></div></div>`);stopTimer(true);}
+$('#btimer').onclick=()=>openTimer();
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-tt]');if(!t)return;if(t.dataset.tt==='open')openTimer();if(t.dataset.tt==='flu')fluStart();});
+/* fluence : 1 minute de lecture à voix haute */
+function fluStart(){const lec=ME&&S('lec')?nextOf('lec'):null;
+  ovl(`<h2 style="margin-top:0">📖 Fluence : 1 minute</h2><p>Prends ton texte. Quand tu cliques sur <b>Partir</b>, lis <b>à voix haute</b>, bien, sans te presser. Au signal, arrête-toi et pose ton doigt sur le dernier mot lu.</p>
+  ${lec&&lec.tid?`<p class="lead">Ton texte du moment : <b>${esc(lec.t||'')}</b></p>`:''}<div class="acts"><button class="btn pri big" id="flugo">Partir</button><button class="btn" data-close>Annuler</button></div>`);
+  $('#flugo').onclick=()=>{let n=3;const cd=()=>{if(n===0){closeOvl();startTimer(60,true);openTimer();return;}$('#ovlbox').innerHTML=`<div style="text-align:center;font-size:5rem;font-weight:700">${n}</div>`;n--;setTimeout(cd,800);};cd();};}
+function fluEnd(){const lec=ME&&S('lec')?nextOf('lec'):null;stopTimer(true);
+  ovl(`<div style="text-align:center"><div class="ring" style="font-size:3.5rem">🛑</div><h2>Stop !</h2><p>Compte les mots que tu as <b>bien lus</b>, jusqu'au mot où est ton doigt.</p>
+  <label style="font-size:1.2rem">J'ai lu <input class="inp" type="number" min="0" max="400" id="flun" style="width:5em"> mots en 1 minute.</label>
+  <div class="acts" style="justify-content:center"><button class="btn pri big" id="fluok">Enregistrer</button><button class="btn" data-close>Ne pas enregistrer</button></div><div id="fluh"></div></div>`);$('#flun').focus();
+  $('#fluok').onclick=()=>{const v=+$('#flun').value;if(!v){$('#flun').focus();return;}
+    const H=LOC.flu=LOC.flu||[];H.push({t:Date.now(),f:v,tid:lec&&lec.tid||''});saveLoc();
+    if(!ME.demo)record({k:'flu',sid:'lec',n:lec&&lec.n||0,tid:lec&&lec.tid||'',f:v,ti:lec&&lec.t||''});
+    const last=H.slice(-6);$('#fluh').innerHTML=`<p class="fb ok"><b>${phr('bravo')}</b> ${v} mots en 1 minute.${H.length>1?' La dernière fois : '+H[H.length-2].f+' mots.':''}</p>
+    <div style="display:flex;gap:6px;align-items:flex-end;justify-content:center;height:110px">${last.map(x=>`<div title="${x.f} mots" style="width:34px;background:#1d4fd8;border-radius:6px 6px 0 0;height:${Math.max(8,Math.min(100,x.f/1.6))}px;color:#fff;font-size:.7rem;text-align:center">${x.f}</div>`).join('')}</div>`;$('#fluok').disabled=true;};}
+function ovl(h){$('#ovlbox').innerHTML=h;$('#ovl').hidden=false;lcDom($('#ovlbox'));const f=$('#ovlbox button,#ovlbox input');if(f)f.focus();}
+function closeOvl(){$('#ovl').hidden=true;}
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-close]'))closeOvl();if(ev.target.id==='ovl'&&!TT.flu)closeOvl();});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#ovl').hidden)closeOvl();});
+
+/* ---------- plan d'essai (code ESSAI) ---------- */
+async function demoPlan(){const subj={};
+  for(const sid of ORDER){const D=await loadSubj(sid);const ids=Object.keys(D).slice(0,6);
+    const items=ids.map((id,i)=>({id,t:D[id].titre.replace(/<[^>]+>/g,''),x:1,st:i===0?'ok':''}));
+    items.splice(1,0,{id:'p1',n:1,t:sid==='lec'?'Cahier de lecture niveau 1':'Ceinture 1 (fiches papier)',st:'ok'});
+    subj[sid]={items,next:[{it:ids[1],slot:'A',label:'Leçon, exercices et test A',t:items[2].t,x:1}]};}
+  return {v:1,prenom:'Camille',subj,ack:0};}
+
+/* ---------- démarrage ---------- */
+ST=LS.get('ulis-eleve-pref',ST);document.body.classList.toggle('big',!!ST.big);$('#blc').setAttribute('aria-pressed',!!ST.lc);$('#bbig').setAttribute('aria-pressed',!!ST.big);
+window.addEventListener('beforeunload',()=>{if(ME&&!ME.demo&&LOC&&LOC.att.some(a=>!LOC.sent||a.t>LOC.sent))push();});
+window.ELEVE={get RUN(){return RUN;},get LOC(){return LOC;},get ME(){return ME;},checkTyped,nrm,variants,webIds,seal,unseal,startTimer};
+showLogin();
+})();
+</script>
+</body>
+</html>
