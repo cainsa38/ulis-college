@@ -1,8 +1,8 @@
 {
  "format": "ulis-maj",
- "version": "2.13",
- "date": "20/12/2026",
- "notes": "Site en ligne (cainsa38.github.io/ulis-college) et synchronisation automatique chiffrée entre le site et le logiciel.",
+ "version": "2.14",
+ "date": "26/12/2026",
+ "notes": "Étude de la langue : 59 nouvelles notions du CP à la 6e avec leurs fiches, leur évaluation de départ et leurs corrigés ; progression personnalisable (classe ou élève, niveaux, notions de l'enseignant), programmation par période, impressions, accès aux notions par niveau ; guide et progression complétés.",
  "files": {
   "compteur.json": {
    "sha256": "ada468f071b79e44eac033a7185fe80412b06026da1e8aa411259b37b38197ac",
@@ -67,12 +67,12 @@
    "size": 2182689
   },
   "docs/edl/edl-0.0-guide.pdf": {
-   "sha256": "8ed8cd0e71e45115f2d7f7557814856174a3fdb49da54584a96d82de9a33f3fe",
-   "size": 100427
+   "sha256": "ea002d234248642bde382754efa2e9d9a951e343d40b55271df28d9f109d116a",
+   "size": 87580
   },
   "docs/edl/edl-0.1-progression.pdf": {
-   "sha256": "a6d505eeb81f9457a36c2dd75a92980937419d76cc2ba5b6953d3064fcb41e16",
-   "size": 113641
+   "sha256": "e929ebd0e053500cd32ca817c1df841a118e99dce037ccce9942a2cfc1fbca7d",
+   "size": 94189
   },
   "docs/edl/edl-0.2-fiche-de-suivi-lc.pdf": {
    "sha256": "5f17c78a9afb01831f970f2817d5794a25bc1ed3ae235535815a45364d0ecea0",
@@ -93,6 +93,18 @@
   "docs/edl/edl-1.1-evaluation-eleve.pdf": {
    "sha256": "36d8354847ae45d5087f1b995618486e75f2477e8cfce54ef647795a07e0f39c",
    "size": 3261885
+  },
+  "docs/edl/edl-1.2-evaluation-nouvelles-notions-lc.pdf": {
+   "sha256": "4d100979f42122f78770da8f9c81e2fa6482844bf52995f861078337a9361607",
+   "size": 458551
+  },
+  "docs/edl/edl-1.2-evaluation-nouvelles-notions.pdf": {
+   "sha256": "f2dd555dbeefd3c7432278c2dc5710bd8a22fe82db30ba3d5f25df20f2bfe09b",
+   "size": 394072
+  },
+  "docs/edl/edl-1.3-evaluation-nouvelles-notions-corrige.pdf": {
+   "sha256": "c5d763609c408a5dfb2cd4771da0e76d3896476c45d54ec6e0f336e928afa172",
+   "size": 45066
   },
   "docs/edl/edl-2.0-parcours-niveau1-lc.pdf": {
    "sha256": "5f4496abe14e84d1e103749f84efc5ba70a68382b23c4b960f9c1bb4f668dcb7",
@@ -120,6 +132,26 @@
    "size": 9529710,
    "parts": 2
   },
+  "docs/edl/edl-2.3-notions-complementaires-lc.pdf": {
+   "sha256": "0d11ff607b9c5bda96d7be88e900dbdb8ed2065f48c22ecb673318f06bb43b11",
+   "size": 8060355,
+   "parts": 2
+  },
+  "docs/edl/edl-2.3-notions-complementaires.pdf": {
+   "sha256": "2ccc5848c8496e5e590f3153addca521104815b73d32b933bfa9568fb5ae6f39",
+   "size": 7556309,
+   "parts": 2
+  },
+  "docs/edl/edl-2.4-entrainements-tests-BC-complementaires-lc.pdf": {
+   "sha256": "41c2564e1aa1e097856941f323d15e47de2735bbfe2a79667dc052875b604741",
+   "size": 11106011,
+   "parts": 3
+  },
+  "docs/edl/edl-2.4-entrainements-tests-BC-complementaires.pdf": {
+   "sha256": "1a9966c40538c2f3841965dc94fa90276c01fb557ed0ba1954a989846c5a5719",
+   "size": 10569236,
+   "parts": 3
+  },
   "docs/edl/edl-3.0-corriges-entrainements.pdf": {
    "sha256": "49cac53cd70ba205fe61d1f7193367cc580e5dce0b2ffba2cd878d7069ad65b1",
    "size": 464472
@@ -131,6 +163,10 @@
   "docs/edl/edl-3.2-corriges-plus-loin.pdf": {
    "sha256": "4306573d52c2eade161984305a7e7416717d14862d5c02c6c1ebdc17533e428b",
    "size": 927148
+  },
+  "docs/edl/edl-3.3-corriges-complementaires.pdf": {
+   "sha256": "86fbb1a0683af428a9edd0e05fc1751b8848fb3dd77be703f99e30609a5870c7",
+   "size": 840458
   },
   "docs/geo/evaluation-lc.pdf": {
    "sha256": "3e158c2fc2bb51246b938089d5c06063a239d004482a1e33c50d28383537f7bc",
@@ -390,8 +426,8 @@
    "size": 36461
   },
   "index.html": {
-   "sha256": "4b65ad329467411f235a90cf70ebd2e378d2a8c97b447d237eafd5fe11a1e383",
-   "size": 230833
+   "sha256": "a89f83dd888adbccd0a003d31052253b536a43cebe929f996c30f4a36c470efb",
+   "size": 289422
   },
   "lib/pdf-lib.min.js": {
    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
@@ -414,7 +450,7 @@
    "size": 86
   },
   "version.json": {
-   "sha256": "ce779cb80a728d9c02467ca6d1153759ad82ad4926abf19862bf6495e6a60642",
+   "sha256": "af8ab4409ed5b270dcb7bcabac642371c9eaccf57590b24564889a5faa6c1ec7",
    "size": 18
   }
  }
