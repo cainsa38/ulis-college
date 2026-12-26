@@ -1,8 +1,8 @@
 {
  "format": "ulis-maj",
- "version": "2.16",
+ "version": "2.17",
  "date": "26/12/2026",
- "notes": "Bouton « Acquise » sur chaque ligne de la progression d'un élève (ceintures, notions du classeur, cahiers de lecture) : une notion validée plus loin n'est plus proposée ; contenu des ceintures consultable pour positionner un élève ; Progression et Programmation Eduscol ; guides complétés.",
+ "notes": "Espace élève en ligne (site) : code personnel, progression de l'élève par matière, leçons et exercices interactifs avec une 2e chance, tests en un seul essai, minuteur visuel, fluence en 1 minute ; résultats chiffrés, récupérés et enregistrés par le logiciel de l'enseignant.",
  "files": {
   "compteur.json": {
    "sha256": "ada468f071b79e44eac033a7185fe80412b06026da1e8aa411259b37b38197ac",
@@ -426,8 +426,8 @@
    "size": 36461
   },
   "index.html": {
-   "sha256": "7ace2fb9e345840dd5fe3e2803a6d4648358d9e4388856500258f878cb4091bb",
-   "size": 385432
+   "sha256": "bc4e8dc8dc9d4b76108aa95821d4c9998f78dcf65477b995622881785cdff88f",
+   "size": 406081
   },
   "lib/pdf-lib.min.js": {
    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
@@ -450,7 +450,7 @@
    "size": 86
   },
   "version.json": {
-   "sha256": "df7d29371aed759e8573c2a809782bea87bf9df5e401844b0e7757753cc866ca",
+   "sha256": "ee9b68b7a09987aceb168d5426b810aa4b09d4fc70dbbe9d494a0ca639e8f2c7",
    "size": 18
   },
   "docs/num/nouvelles-notions-BC-lc.pdf": {
@@ -612,6 +612,34 @@
   "docs/lec/nouvelles-notions.pdf": {
    "sha256": "13e551025857e211263362eb5730d67ec912f2d2cd606d8d537dd67878eb848c",
    "size": 1475873
+  },
+  "eleve.html": {
+   "sha256": "d92cd83e411ebd01ead94bb817cb443fc96b84af58c6a9776e35f4839c225409",
+   "size": 61453
+  },
+  "eleve-cp.json": {
+   "sha256": "68c4122bdc713a08955ecbaa130f8a6bef348c0363817c97d8292b6b13b7c9f1",
+   "size": 101223
+  },
+  "eleve-edl.json": {
+   "sha256": "fa8b8a3513332babcf9a63acde324da5510a40f35356d861213a961da5e5bfa1",
+   "size": 366618
+  },
+  "eleve-geo.json": {
+   "sha256": "e4379eaa239390bf58f454bd091e4191462ac9621b3c28570990f2070ce617a6",
+   "size": 1808629
+  },
+  "eleve-lec.json": {
+   "sha256": "ad72e8be3fbc7e1da51ca4ec22d24954669349e3e87404d9e14a6ed1cf2cda6d",
+   "size": 209394
+  },
+  "eleve-num.json": {
+   "sha256": "c7dbad326fa155d848b9d5a889b2bd04be2d2c5bcb3398896dff7deb9ae2ea51",
+   "size": 147068
+  },
+  "eleve-rdp.json": {
+   "sha256": "be9c03c347d7bcb64dd9d8cbe815bc4a355d5be06a785e5b508ccb5cc9423864",
+   "size": 431869
   }
  }
 }
