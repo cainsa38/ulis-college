@@ -1,8 +1,8 @@
 {
  "format": "ulis-maj",
- "version": "2.15",
+ "version": "2.16",
  "date": "26/12/2026",
- "notes": "Numération, calcul, résolution de problèmes, géométrie, lecture : 71 nouvelles notions du programme avec leurs fiches (leçon, exercices, tests A B C, corrigés, LireCouleur) et une évaluation de départ par niveau ; progression personnalisable, programmation, impressions et accès aux notions par niveau dans chaque matière ; guides et progressions complétés. Étude de la langue : réglage « Mon dispositif ».",
+ "notes": "Bouton « Acquise » sur chaque ligne de la progression d'un élève (ceintures, notions du classeur, cahiers de lecture) : une notion validée plus loin n'est plus proposée ; contenu des ceintures consultable pour positionner un élève ; Progression et Programmation Eduscol ; guides complétés.",
  "files": {
   "compteur.json": {
    "sha256": "ada468f071b79e44eac033a7185fe80412b06026da1e8aa411259b37b38197ac",
@@ -37,8 +37,8 @@
    "size": 3201144
   },
   "docs/cp/guide.pdf": {
-   "sha256": "3c31c1e7d7d3ba5583df3916e0be8353a0c197af8c3ca9701acc558a5dee04fc",
-   "size": 168558
+   "sha256": "d8fa2b6f7448153940d5a64790c115daca43da7130ced315e66d5ef397b0e57e",
+   "size": 162837
   },
   "docs/cp/memos-lc.pdf": {
    "sha256": "cbaa880f9bc150fac400236f7c0701b0b04a03e951c6f302bfdae5df34a182d3",
@@ -67,8 +67,8 @@
    "size": 2182689
   },
   "docs/edl/edl-0.0-guide.pdf": {
-   "sha256": "67b822f59c3ad8f6671046037dfcee8fffd2fdf73a90fa93ea9458143acaa429",
-   "size": 117022
+   "sha256": "8338fdcbcd0629b543a1f8f2ee9357a632dc13fd18d896463e084c11c82e6685",
+   "size": 113907
   },
   "docs/edl/edl-0.1-progression.pdf": {
    "sha256": "e929ebd0e053500cd32ca817c1df841a118e99dce037ccce9942a2cfc1fbca7d",
@@ -185,8 +185,8 @@
    "size": 2246913
   },
   "docs/geo/guide.pdf": {
-   "sha256": "c449dd944c8437af7ca05fb46c80dacbf3265a1c38d45506adbe7d9df4210eb6",
-   "size": 240021
+   "sha256": "193f2326d12b05db5292853463e90b2cd47b586900380b083cba75b989f462ba",
+   "size": 207801
   },
   "docs/geo/memo-lc.pdf": {
    "sha256": "7fe3579f774724c55dfdc7181e775f44b80543360f3ee1b423bc457d228c75e6",
@@ -314,8 +314,8 @@
    "size": 76305
   },
   "docs/lec/livret.pdf": {
-   "sha256": "cce7573a4ce1ca6da1584c97665fceee188a38347b891fa99a09457a775b62c7",
-   "size": 237094
+   "sha256": "a58607a49b749ca6b5ab3abc01b2c9829f88b8089c90c77a7f37df44e489ef5c",
+   "size": 221806
   },
   "docs/num/ceintures-lc.pdf": {
    "sha256": "e4c136753e4baca2397840bcc27daabdce0781b46070360cfc03d28b5167fdad",
@@ -356,8 +356,8 @@
    "size": 203497
   },
   "docs/num/guide.pdf": {
-   "sha256": "647eaeca2fc25751eee574b92e34aec65ab6a78bdcf9785ec4b96aa6ef15b049",
-   "size": 203832
+   "sha256": "b043f3b7ffe4735d5cd8f150c3e135f0fcfbfb800d4a6ce09f32463644851c8c",
+   "size": 200013
   },
   "docs/num/progression-cycles.pdf": {
    "sha256": "b4509081ffafcce7410b35c60e044d254987c2552b3d850cfc54b1ccf792e9e2",
@@ -406,8 +406,8 @@
    "size": 1097244
   },
   "docs/rdp/guide.pdf": {
-   "sha256": "9629472c255ee99c598d60d64a5300658b05fe31ba0b554ac41f4d4e9ce9e6ea",
-   "size": 226071
+   "sha256": "5a5513dd68e6cdae3a33e337911454a0b0220e750ed785471e1441a9dbda054b",
+   "size": 216581
   },
   "fonts/andika-latin-400-normal.woff": {
    "sha256": "abd8023b0afaae474ac3ffcaaa2ae9d76e0ec90727c5ff89633606acc368be7d",
@@ -426,8 +426,8 @@
    "size": 36461
   },
   "index.html": {
-   "sha256": "a5ed662e308696f24e01db20455540b00b1f590fdd0420efad850ceaaf8198d7",
-   "size": 364847
+   "sha256": "7ace2fb9e345840dd5fe3e2803a6d4648358d9e4388856500258f878cb4091bb",
+   "size": 385432
   },
   "lib/pdf-lib.min.js": {
    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
@@ -450,7 +450,7 @@
    "size": 86
   },
   "version.json": {
-   "sha256": "2b675ed32db85ce31a820c553f54dafc3fc353a07f418411c740920999f49db2",
+   "sha256": "df7d29371aed759e8573c2a809782bea87bf9df5e401844b0e7757753cc866ca",
    "size": 18
   },
   "docs/num/nouvelles-notions-BC-lc.pdf": {
